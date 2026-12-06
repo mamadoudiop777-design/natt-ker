@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natt Kër — غرفة نومك في نواكشوط، تدفع ثمنها شيئاً فشيئاً</title>
+<meta name="description" content="تونتين غرفة النوم في نواكشوط: مجموعة من 10 أشخاص، قسط واحد كل شهر، قرعة مباشرة، ونجّار موثوق. سجّل في دقيقة واحدة.">
+<link rel="alternate" hreflang="fr" href="../">
+<style>
+  :root{
+    --bg:#FBF7F1; --card:#FFFFFF; --ink:#2B1D14; --muted:#6E5E52;
+    --terre:#B4532A; --terre-dark:#8F3F1E; --vert:#1F7A5A; --line:#EADFD3;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .logo span{color:var(--terre)}
+  .lang{font-size:.9rem;font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .lang:hover{border-color:var(--terre);color:var(--terre)}
+
+  .hero{padding-top:24px;padding-bottom:48px;display:grid;gap:28px;align-items:center}
+  @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding-top:40px;padding-bottom:72px}}
+  .badge{display:inline-block;background:#F3E6DA;color:var(--terre-dark);font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.3;margin:14px 0 14px}
+  h1 em{font-style:normal;color:var(--terre)}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:34em;margin:0 0 24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terre);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:1.08rem;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s;font-family:inherit}
+  .btn:hover{background:var(--terre-dark)}
+  .btn:focus-visible{outline:3px solid #E8B79F;outline-offset:2px}
+  .hero-note{font-size:.92rem;color:var(--muted);margin-top:12px}
+
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px -18px rgba(43,29,20,.35)}
+  .hero-card h3{margin:0 0 4px;font-size:1.02rem}
+  .big{font-size:2.3rem;font-weight:800;color:var(--terre)}
+  .big small{font-size:1rem;color:var(--muted);font-weight:600}
+  .months{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0 8px}
+  .months i{height:28px;border-radius:6px;background:#F3E6DA}
+  .months i.on{background:var(--vert)}
+  .hero-card p{margin:0;color:var(--muted);font-size:.95rem}
+
+  section{padding-top:48px;padding-bottom:48px}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+
+  .steps{display:grid;gap:14px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--terre);color:#fff;font-size:.95rem;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:1.05rem}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .plans{display:grid;gap:16px}
+  @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .plan.star{border:2px solid var(--terre);position:relative}
+  .plan.star::before{content:"الأكثر اختياراً";position:absolute;top:-14px;right:20px;background:var(--terre);color:#fff;font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:999px}
+  .plan h3{margin:0;font-size:1.25rem}
+  .price{font-size:1.9rem;font-weight:800;margin:10px 0 0}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .total{color:var(--muted);font-size:.92rem;margin:2px 0 14px}
+  .plan ul{padding:0;margin:0 0 18px;list-style:none;flex:1}
+  .plan li{padding:6px 26px 6px 0;position:relative;font-size:.98rem;border-top:1px dashed var(--line)}
+  .plan li::before{content:"✓";position:absolute;right:4px;color:var(--vert);font-weight:800}
+  .plan .btn{width:100%;font-size:1rem;padding:12px}
+  .plan .btn.ghost{background:transparent;color:var(--terre);border:2px solid var(--terre)}
+  .plan .btn.ghost:hover{background:#F3E6DA}
+  .fine{font-size:.88rem;color:var(--muted);margin-top:14px}
+
+  .trust{display:grid;gap:14px}
+  @media(min-width:760px){.trust{grid-template-columns:repeat(2,1fr)}}
+  .t{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .t .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#E3F1EA;display:grid;place-items:center;font-size:1.3rem}
+  .t h3{margin:0 0 4px;font-size:1.02rem}
+  .t p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .form-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:640px}
+  label{display:block;font-weight:600;font-size:.98rem;margin:16px 0 6px}
+  label .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=tel],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+  input[type=tel]{direction:ltr;text-align:right}
+  input:focus,select:focus{outline:none;border-color:var(--terre);box-shadow:0 0 0 3px #F3E6DA}
+  .row{display:grid;gap:0 14px}
+  @media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+  .radios{display:grid;gap:8px}
+  .radios label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+  .radios input{accent-color:var(--terre);width:18px;height:18px}
+  .radios label:has(input:checked){border-color:var(--terre);background:#FDF5EF}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.95rem;color:var(--muted)}
+  .check input{margin-top:6px;accent-color:var(--terre);width:18px;height:18px;flex:none}
+  .err{color:#B42318;font-size:.9rem;margin-top:6px;display:none}
+  .err.show{display:block}
+  .submit{width:100%;margin-top:22px;background:#1DA851}
+  .submit:hover{background:#178a43}
+  .after{font-size:.9rem;color:var(--muted);margin-top:12px;text-align:center}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 0;color:var(--muted)}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:24px}
+
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:10}
+  .sticky .btn{width:100%;box-shadow:0 10px 24px -10px rgba(143,63,30,.6)}
+  @media(max-width:759px){.sticky.show{display:block}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="logo">Natt <span>Kër</span></div>
+  <a class="lang" href="../" hreflang="fr" lang="fr">Français</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="badge">تونتين غرفة النوم · نواكشوط</span>
+      <h1>غرفة نومك، <em>تدفع ثمنها شيئاً فشيئاً</em>.</h1>
+      <p class="lead">مجموعة من 10 أشخاص، قسط واحد كل شهر، وقرعة مباشرة كل شهر. كل عضو يحصل على غرفة نوم كاملة تُسلَّم إلى بيته.</p>
+      <a class="btn" href="#inscription">أحجز مكاني</a>
+      <p class="hero-note">بدون أي التزام قبل توقيع العقد.</p>
+    </div>
+    <div class="hero-card" aria-label="مثال: غرفة راحة">
+      <h3>مثال: غرفة «راحة»</h3>
+      <div class="big"><span dir="ltr">4 500</span> أوقية <small>/ شهرياً</small></div>
+      <div class="months" aria-hidden="true">
+        <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p>10 أشهر، 10 أعضاء، وغرفة تُسلَّم كل شهر.</p>
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="t-how">
+    <h2 id="t-how">كيف تعمل؟</h2>
+    <p class="sub">بسيطة وشفافة، ودون الجري وراء أمين الصندوق.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>تسجّل</h3><p>تختار الفئة وتحجز مكانك في دقيقة واحدة.</p></div>
+      <div class="step"><b>2</b><h3>نكوّن المجموعة</h3><p>10 أعضاء، وعقد يوقّعه كل واحد، وضامن للأدوار الأولى.</p></div>
+      <div class="step"><b>3</b><h3>تدفع قسطك كل شهر</h3><p>عبر بنكيلي أو مصرفي أو سداد، في حدود يوم 30 من الشهر. نرسل لك تذكيراً قبل كل موعد.</p></div>
+      <div class="step"><b>4</b><h3>القرعة والتسليم</h3><p>قرعة مباشرة كل شهر. الفائز يستلم غرفته مُسلَّمة ومُركَّبة.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="gammes" aria-labelledby="t-plans">
+    <h2 id="t-plans">اختر غرفتك</h2>
+    <p class="sub">ثلاث فئات يصنعها نجّارون موثوقون.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>أساسية</h3>
+        <div class="price"><span dir="ltr">3 000</span> أوقية <small>/ شهرياً</small></div>
+        <div class="total">10 أشهر · <span dir="ltr">30 000</span> أوقية إجمالاً</div>
+        <ul><li>سرير 180 سم</li><li>خزانة بأربعة أبواب</li><li>تسريحة</li><li>التوصيل والتركيب</li></ul>
+        <a class="btn ghost" href="#inscription" data-plan="Essentielle">اختر «أساسية»</a>
+      </article>
+      <article class="plan star">
+        <h3>راحة</h3>
+        <div class="price"><span dir="ltr">4 500</span> أوقية <small>/ شهرياً</small></div>
+        <div class="total">10 أشهر · <span dir="ltr">45 000</span> أوقية إجمالاً</div>
+        <ul><li>سرير <span dir="ltr">180 × 200</span> سم</li><li>خزانة بستة أبواب</li><li>تسريحة بمرآة</li><li>طاولتان بجانب السرير</li><li>التوصيل والتركيب</li></ul>
+        <a class="btn" href="#inscription" data-plan="Confort">اختر «راحة»</a>
+      </article>
+      <article class="plan">
+        <h3>فاخرة</h3>
+        <div class="price"><span dir="ltr">6 000</span> أوقية <small>/ شهرياً</small></div>
+        <div class="total">10 أشهر · <span dir="ltr">60 000</span> أوقية إجمالاً</div>
+        <ul><li>خشب صلب أو مطلي</li><li>خزانة بثمانية أبواب</li><li>تسريحة وطاولتان بجانب السرير</li><li>تشطيبات حسب اختيارك</li><li>التوصيل والتركيب</li></ul>
+        <a class="btn ghost" href="#inscription" data-plan="Prestige">اختر «فاخرة»</a>
+      </article>
+    </div>
+    <p class="fine">الأسعار تقريبية، وتُؤكَّد عند توقيع العقد. نرسل لك صور النماذج عبر واتساب.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-trust">
+    <h2 id="t-trust">لماذا يمكنك أن تثق بنا؟</h2>
+    <p class="sub">أنشأنا Natt Kër ضد التونتينات التي تختفي بأموال أصحابها.</p>
+    <div class="trust">
+      <div class="t"><div class="ic" aria-hidden="true">🎥</div><div><h3>قرعة مباشرة</h3><p>كل شهر على فيسبوك وتيك توك. الجميع يرى من يفوز.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">🛏️</div><div><h3>تسليم مُصوَّر</h3><p>كل غرفة تُسلَّم يتم تصويرها ونشرها. ترى بنفسك أن الأمر حقيقي قبل أن يأتي دورك.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">🔨</div><div><h3>نجّارون موثوقون</h3><p>ورشة تمت زيارتها، وسجل تجاري تم التحقق منه، وسعر ثابت طوال 10 أشهر.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">📄</div><div><h3>عقد لكل عضو</h3><p>كل عضو يوقّع عقداً، مع ضامن للأدوار الأولى. لا أحد يهرب بالصندوق.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="inscription" aria-labelledby="t-form">
+    <h2 id="t-form">احجز مكانك</h2>
+    <p class="sub">سنتواصل معك عبر واتساب لنرسل لك الصور والعقد.</p>
+    <form class="form-box" id="form" novalidate>
+      <div class="row">
+        <div>
+          <label for="nom">الاسم الكامل</label>
+          <input type="text" id="nom" autocomplete="name" required>
+          <div class="err" id="e-nom">اكتب اسمك الكامل.</div>
+        </div>
+        <div>
+          <label for="tel">رقم الواتساب</label>
+          <input type="tel" id="tel" inputmode="tel" autocomplete="tel" placeholder="36 12 34 56" required>
+          <div class="err" id="e-tel">اكتب رقماً صحيحاً (مثال: <span dir="ltr">36 12 34 56</span>).</div>
+        </div>
+      </div>
+
+      <label for="quartier">الحي والمدينة</label>
+      <input type="text" id="quartier" placeholder="مثال: تفرغ زينه، نواكشوط" required>
+      <div class="err" id="e-quartier">اكتب اسم حيّك من أجل التوصيل.</div>
+
+      <label id="l-gamme">الفئة المختارة</label>
+      <div class="radios" role="radiogroup" aria-labelledby="l-gamme">
+        <label><input type="radio" name="gamme" value="Essentielle" data-ar="أساسية"> أساسية · <span dir="ltr">3 000</span> أوقية / شهرياً</label>
+        <label><input type="radio" name="gamme" value="Confort" data-ar="راحة" checked> راحة · <span dir="ltr">4 500</span> أوقية / شهرياً</label>
+        <label><input type="radio" name="gamme" value="Prestige" data-ar="فاخرة"> فاخرة · <span dir="ltr">6 000</span> أوقية / شهرياً</label>
+      </div>
+
+      <label for="garant">هل لديك ضامن؟ <span class="opt">(أحد الأقارب، صاحب العمل…)</span></label>
+      <select id="garant">
+        <option value="Oui">نعم</option>
+        <option value="Pas encore">ليس بعد</option>
+      </select>
+
+      <label for="source">كيف عرفتنا؟ <span class="opt">(اختياري)</span></label>
+      <select id="source">
+        <option value="">—</option>
+        <option value="Facebook">فيسبوك</option><option value="Instagram">إنستغرام</option><option value="TikTok">تيك توك</option>
+        <option value="WhatsApp">واتساب</option><option value="Un proche">أحد المعارف</option><option value="Autre">أخرى</option>
+      </select>
+
+      <label class="check" style="margin-top:20px"><input type="checkbox" id="ok"> فهمت: 10 أقساط، وقرعة كل شهر، وعقد يجب توقيعه، ورسوم تسجيل قدرها 200 أوقية لا تُدفع إلا بعد تأكيد المجموعة.</label>
+      <div class="err" id="e-ok">ضع علامة في الخانة للمتابعة.</div>
+
+      <button class="btn submit" type="submit">أرسل عبر واتساب</button>
+      <p class="after">ستُفتح رسالتك في واتساب، وما عليك إلا إرسالها.</p>
+    </form>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-faq">
+    <h2 id="t-faq">أسئلة شائعة</h2>
+    <details><summary>متى أستلم غرفتي؟</summary><p>في اليوم الذي يخرج فيه اسمك في القرعة، بين الشهر الأول والشهر العاشر. يصنع النجّار الغرفة ويسلّمها في الأيام التالية.</p></details>
+    <details><summary>ماذا لو توقّف أحد الأعضاء عن الدفع؟</summary><p>كل عضو يوقّع عقداً مع ضامن. في حال عدم الدفع، نتواصل مع الضامن ويُستبعد العضو من جميع تونتيناتنا.</p></details>
+    <details><summary>من يحتفظ بالمال؟</summary><p>لا أحد يحتفظ بالصندوق. يُحوَّل قسطك مباشرة إلى النجّار الشريك عبر خدمة دفع معتمدة.</p></details>
+    <details><summary>هل يمكنني اختيار اللون أو التشطيبات؟</summary><p>نعم، في حدود ما يقدّمه النجّار. نرسل لك الخيارات عبر واتساب قبل التوقيع.</p></details>
+    <details><summary>أنا في الخارج، هل يمكنني تسجيل أحد أفراد عائلتي؟</summary><p>نعم. يمكنك الدفع لأحد أقاربك في موريتانيا، وتُسلَّم الغرفة إلى بيته.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  Natt Kër · تونتين غرفة النوم · نواكشوط، موريتانيا
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#inscription">أحجز مكاني</a></div>
+
+<script>
+  // رقم الواتساب الذي يستقبل التسجيلات (بالصيغة الدولية، بدون + أو مسافات).
+  // Numéro WhatsApp qui reçoit les inscriptions — le même que sur la page française.
+  const WHATSAPP = "22246442807";
+
+  const form = document.getElementById("form");
+  const $ = (id) => document.getElementById(id);
+
+  if (!WHATSAPP) {
+    const b = form.querySelector(".submit");
+    b.disabled = true;
+    b.textContent = "التسجيل سيُفتح قريباً";
+    b.style.background = "#9C8F84";
+    b.style.cursor = "not-allowed";
+    form.querySelector(".after").textContent = "سيُفتح التسجيل خلال أيام. عُد إلينا قريباً!";
+  }
+
+  document.querySelectorAll("[data-plan]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const r = form.querySelector(`input[name=gamme][value="${a.dataset.plan}"]`);
+      if (r) r.checked = true;
+    });
+  });
+
+  function normPhone(v) {
+    // Accepte aussi les chiffres arabes orientaux (٠-٩).
+    let d = v.replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+    if (d.startsWith("00")) d = d.slice(2);
+    if (d.startsWith("222") && d.length === 11) d = d.slice(3);
+    return /^[234]\d{7}$/.test(d) ? d : (d.length >= 9 ? "+" + d : null);
+  }
+
+  function show(id, bad) { $(id).classList.toggle("show", bad); return !bad; }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!WHATSAPP) return;
+    const nom = $("nom").value.trim();
+    const tel = normPhone($("tel").value);
+    const quartier = $("quartier").value.trim();
+    let ok = true;
+    ok = show("e-nom", nom.length < 3) && ok;
+    ok = show("e-tel", !tel) && ok;
+    ok = show("e-quartier", quartier.length < 2) && ok;
+    ok = show("e-ok", !$("ok").checked) && ok;
+    if (!ok) { form.querySelector(".err.show")?.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+
+    const g = form.querySelector("input[name=gamme]:checked");
+    const src = $("source");
+    const lignes = [
+      "السلام عليكم Natt Kër، أريد حجز مكاني في تونتين غرفة النوم.",
+      "",
+      "الاسم: " + nom,
+      "واتساب: " + tel,
+      "الحي: " + quartier,
+      "الفئة: " + g.dataset.ar + " (" + g.value + ")",
+      "الضامن: " + $("garant").selectedOptions[0].textContent,
+    ];
+    if (src.value) lignes.push("عرفتكم عن طريق: " + src.selectedOptions[0].textContent);
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lignes.join("\n")), "_blank");
+  });
+
+  const sticky = $("sticky");
+  window.addEventListener("scroll", () => {
+    const r = $("inscription").getBoundingClientRect();
+    sticky.classList.toggle("show", window.scrollY > 300 && (r.top > innerHeight || r.bottom < 0));
+  }, {passive:true});
+</script>
+</body>
+</html>
