@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natt Kër — Ta chambre à coucher, payée petit à petit</title>
+<meta name="description" content="Tontine chambre à coucher à Dakar : groupe de 10, une mensualité par mois, tirage en direct, vendeur vérifié. Inscris-toi en 1 minute.">
+<style>
+  :root{
+    --bg:#FBF7F1; --card:#FFFFFF; --ink:#2B1D14; --muted:#6E5E52;
+    --terre:#B4532A; --terre-dark:#8F3F1E; --vert:#1F7A5A; --line:#EADFD3;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .logo span{color:var(--terre)}
+
+  .hero{padding-top:24px;padding-bottom:48px;display:grid;gap:28px;align-items:center}
+  @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding-top:40px;padding-bottom:72px}}
+  .badge{display:inline-block;background:#F3E6DA;color:var(--terre-dark);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:14px 0 14px}
+  h1 em{font-style:normal;color:var(--terre)}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:34em;margin:0 0 24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terre);color:#fff;border:0;border-radius:12px;padding:15px 22px;font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--terre-dark)}
+  .btn:focus-visible{outline:3px solid #E8B79F;outline-offset:2px}
+  .hero-note{font-size:.9rem;color:var(--muted);margin-top:12px}
+
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px -18px rgba(43,29,20,.35)}
+  .hero-card h3{margin:0 0 4px;font-size:1rem}
+  .big{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;color:var(--terre)}
+  .big small{font-size:1rem;color:var(--muted);font-weight:600}
+  .months{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0 8px}
+  .months i{height:28px;border-radius:6px;background:#F3E6DA}
+  .months i.on{background:var(--vert)}
+  .hero-card p{margin:0;color:var(--muted);font-size:.92rem}
+
+  section{padding-top:48px;padding-bottom:48px}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+
+  .steps{display:grid;gap:14px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--terre);color:#fff;font-size:.95rem;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:1.02rem}
+  .step p{margin:0;color:var(--muted);font-size:.93rem}
+
+  .plans{display:grid;gap:16px}
+  @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .plan.star{border:2px solid var(--terre);position:relative}
+  .plan.star::before{content:"Le plus choisi";position:absolute;top:-12px;left:20px;background:var(--terre);color:#fff;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .plan h3{margin:0;font-size:1.2rem}
+  .price{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 0}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .total{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+  .plan ul{padding:0;margin:0 0 18px;list-style:none;flex:1}
+  .plan li{padding:6px 0 6px 26px;position:relative;font-size:.95rem;border-top:1px dashed var(--line)}
+  .plan li::before{content:"✓";position:absolute;left:4px;color:var(--vert);font-weight:800}
+  .plan .btn{width:100%;font-size:.98rem;padding:13px}
+  .plan .btn.ghost{background:transparent;color:var(--terre);border:2px solid var(--terre)}
+  .plan .btn.ghost:hover{background:#F3E6DA}
+  .fine{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+  .trust{display:grid;gap:14px}
+  @media(min-width:760px){.trust{grid-template-columns:repeat(2,1fr)}}
+  .t{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .t .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#E3F1EA;display:grid;place-items:center;font-size:1.3rem}
+  .t h3{margin:0 0 4px;font-size:1rem}
+  .t p{margin:0;color:var(--muted);font-size:.93rem}
+
+  .form-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:640px}
+  label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}
+  label .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=tel],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--terre);box-shadow:0 0 0 3px #F3E6DA}
+  .row{display:grid;gap:0 14px}
+  @media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+  .radios{display:grid;gap:8px}
+  .radios label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+  .radios input{accent-color:var(--terre);width:18px;height:18px}
+  .radios label:has(input:checked){border-color:var(--terre);background:#FDF5EF}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:var(--muted)}
+  .check input{margin-top:3px;accent-color:var(--terre);width:18px;height:18px;flex:none}
+  .err{color:#B42318;font-size:.88rem;margin-top:6px;display:none}
+  .err.show{display:block}
+  .submit{width:100%;margin-top:22px;background:#1DA851}
+  .submit:hover{background:#178a43}
+  .after{font-size:.88rem;color:var(--muted);margin-top:12px;text-align:center}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 0;color:var(--muted)}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:24px}
+
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:10}
+  .sticky .btn{width:100%;box-shadow:0 10px 24px -10px rgba(143,63,30,.6)}
+  @media(max-width:759px){.sticky.show{display:block}}
+</style>
+</head>
+<body>
+
+<header class="wrap"><div class="logo">Natt <span>Kër</span></div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="badge">Tontine chambre à coucher · Dakar</span>
+      <h1>Ta chambre à coucher, <em>payée petit à petit</em>.</h1>
+      <p class="lead">Groupe de 10 personnes, une mensualité par mois, un tirage en direct chaque mois. Chaque membre reçoit sa chambre complète, livrée chez lui.</p>
+      <a class="btn" href="#inscription">Je réserve ma place</a>
+      <p class="hero-note">Sans engagement avant la signature du contrat.</p>
+    </div>
+    <div class="hero-card" aria-label="Exemple de tontine Confort">
+      <h3>Exemple : chambre Confort</h3>
+      <div class="big">65 000 F <small>/ mois</small></div>
+      <div class="months" aria-hidden="true">
+        <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p>10 mois, 10 membres, 1 chambre livrée chaque mois.</p>
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="t-how">
+    <h2 id="t-how">Comment ça marche</h2>
+    <p class="sub">Simple, transparent, et sans courir après le trésorier.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Tu t'inscris</h3><p>Tu choisis ta gamme et tu réserves ta place en 1 minute.</p></div>
+      <div class="step"><b>2</b><h3>On forme le groupe</h3><p>10 membres, un contrat signé par chacun, un garant pour les premiers tours.</p></div>
+      <div class="step"><b>3</b><h3>Tu cotises chaque mois</h3><p>Par Wave ou Orange Money, vers le 30 du mois. Rappel envoyé avant chaque échéance.</p></div>
+      <div class="step"><b>4</b><h3>Tirage et livraison</h3><p>Tirage en direct chaque mois. Le gagnant reçoit sa chambre, livrée et montée.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="gammes" aria-labelledby="t-plans">
+    <h2 id="t-plans">Choisis ta chambre</h2>
+    <p class="sub">Trois gammes, fabriquées par des menuisiers vérifiés.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Essentielle</h3>
+        <div class="price">45 000 F <small>/ mois</small></div>
+        <div class="total">10 mois · 450 000 F au total</div>
+        <ul><li>Lit 180 cm</li><li>Armoire 4 battants</li><li>Coiffeuse</li><li>Livraison et montage</li></ul>
+        <a class="btn ghost" href="#inscription" data-plan="Essentielle">Choisir Essentielle</a>
+      </article>
+      <article class="plan star">
+        <h3>Confort</h3>
+        <div class="price">65 000 F <small>/ mois</small></div>
+        <div class="total">10 mois · 650 000 F au total</div>
+        <ul><li>Lit 180 × 200 cm</li><li>Armoire 6 battants</li><li>Coiffeuse avec miroir</li><li>2 chevets</li><li>Livraison et montage</li></ul>
+        <a class="btn" href="#inscription" data-plan="Confort">Choisir Confort</a>
+      </article>
+      <article class="plan">
+        <h3>Prestige</h3>
+        <div class="price">90 000 F <small>/ mois</small></div>
+        <div class="total">10 mois · 900 000 F au total</div>
+        <ul><li>Bois massif ou laqué</li><li>Armoire 8 battants</li><li>Coiffeuse et 2 chevets</li><li>Finitions au choix</li><li>Livraison et montage</li></ul>
+        <a class="btn ghost" href="#inscription" data-plan="Prestige">Choisir Prestige</a>
+      </article>
+    </div>
+    <p class="fine">Prix indicatifs, confirmés à la signature du contrat. Photos des modèles envoyées sur WhatsApp.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-trust">
+    <h2 id="t-trust">Pourquoi tu peux nous faire confiance</h2>
+    <p class="sub">On a construit Natt Kër contre les tontines qui disparaissent.</p>
+    <div class="trust">
+      <div class="t"><div class="ic" aria-hidden="true">🎥</div><div><h3>Tirage en direct</h3><p>Chaque mois sur Facebook et TikTok. Tout le monde voit qui gagne.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">🛏️</div><div><h3>Livraisons filmées</h3><p>Chaque chambre livrée est filmée et publiée. Tu vois que ça marche avant ton tour.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">🔨</div><div><h3>Menuisiers vérifiés</h3><p>Atelier visité, NINEA vérifié, prix bloqué pendant 10 mois.</p></div></div>
+      <div class="t"><div class="ic" aria-hidden="true">📄</div><div><h3>Contrat pour chacun</h3><p>Chaque membre signe, avec un garant pour les premiers tours. Personne ne part avec la caisse.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="inscription" aria-labelledby="t-form">
+    <h2 id="t-form">Réserve ta place</h2>
+    <p class="sub">On te recontacte sur WhatsApp pour t'envoyer les photos et le contrat.</p>
+    <form class="form-box" id="form" novalidate>
+      <div class="row">
+        <div>
+          <label for="nom">Prénom et nom</label>
+          <input type="text" id="nom" autocomplete="name" required>
+          <div class="err" id="e-nom">Indique ton prénom et ton nom.</div>
+        </div>
+        <div>
+          <label for="tel">Numéro WhatsApp</label>
+          <input type="tel" id="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67" required>
+          <div class="err" id="e-tel">Indique un numéro valide (ex. 77 123 45 67).</div>
+        </div>
+      </div>
+
+      <label for="quartier">Quartier et ville</label>
+      <input type="text" id="quartier" placeholder="ex. Parcelles Assainies, Dakar" required>
+      <div class="err" id="e-quartier">Indique ton quartier, pour la livraison.</div>
+
+      <label id="l-gamme">Gamme choisie</label>
+      <div class="radios" role="radiogroup" aria-labelledby="l-gamme">
+        <label><input type="radio" name="gamme" value="Essentielle"> Essentielle · 45 000 F / mois</label>
+        <label><input type="radio" name="gamme" value="Confort" checked> Confort · 65 000 F / mois</label>
+        <label><input type="radio" name="gamme" value="Prestige"> Prestige · 90 000 F / mois</label>
+      </div>
+
+      <label for="garant">As-tu un garant ? <span class="opt">(un parent, un employeur…)</span></label>
+      <select id="garant">
+        <option>Oui</option>
+        <option>Pas encore</option>
+      </select>
+
+      <label for="source">Comment nous as-tu connus ? <span class="opt">(facultatif)</span></label>
+      <select id="source">
+        <option value="">—</option>
+        <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+        <option>WhatsApp</option><option>Un proche</option><option>Autre</option>
+      </select>
+
+      <label class="check" style="margin-top:20px"><input type="checkbox" id="ok"> J'ai compris : 10 mensualités, un tirage par mois, un contrat à signer et des frais d'inscription de 2 500 F, payés seulement une fois le groupe confirmé.</label>
+      <div class="err" id="e-ok">Coche la case pour continuer.</div>
+
+      <button class="btn submit" type="submit">Envoyer sur WhatsApp</button>
+      <p class="after">Ton message s'ouvre dans WhatsApp, tu n'as plus qu'à l'envoyer.</p>
+    </form>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-faq">
+    <h2 id="t-faq">Questions fréquentes</h2>
+    <details><summary>Quand est-ce que je reçois ma chambre ?</summary><p>Le jour où ton nom sort au tirage, entre le mois 1 et le mois 10. Le menuisier fabrique et livre dans les jours qui suivent.</p></details>
+    <details><summary>Et si un membre arrête de payer ?</summary><p>Chaque membre signe un contrat avec un garant. En cas d'impayé, le garant est relancé et le membre est exclu de toutes nos tontines.</p></details>
+    <details><summary>Qui garde l'argent ?</summary><p>Personne ne garde la caisse. Ta cotisation est versée directement au menuisier partenaire par un service de paiement agréé.</p></details>
+    <details><summary>Je peux choisir la couleur ou les finitions ?</summary><p>Oui, dans la limite de ce que propose le menuisier. On t'envoie les choix sur WhatsApp avant la signature.</p></details>
+    <details><summary>Je suis à l'étranger, je peux inscrire ma famille ?</summary><p>Oui. Tu peux cotiser pour un proche au Sénégal ; la chambre est livrée chez lui.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  Natt Kër · Tontine chambre à coucher · Dakar, Sénégal
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#inscription">Je réserve ma place</a></div>
+
+<script>
+  // Numéro WhatsApp qui reçoit les inscriptions (format international, sans + ni espaces, ex. "221771234567").
+  // Tant qu'il est vide, le formulaire n'envoie rien et annonce que les inscriptions ouvrent bientôt.
+  const WHATSAPP = "";
+
+  const form = document.getElementById("form");
+  const $ = (id) => document.getElementById(id);
+
+  if (!WHATSAPP) {
+    const b = form.querySelector(".submit");
+    b.disabled = true;
+    b.textContent = "Inscriptions bientôt ouvertes";
+    b.style.background = "#9C8F84";
+    b.style.cursor = "not-allowed";
+    form.querySelector(".after").textContent = "Les inscriptions ouvrent dans quelques jours. Repasse bientôt !";
+  }
+
+  // Les boutons des gammes pré-sélectionnent la gamme dans le formulaire.
+  document.querySelectorAll("[data-plan]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const r = form.querySelector(`input[name=gamme][value="${a.dataset.plan}"]`);
+      if (r) r.checked = true;
+    });
+  });
+
+  function normPhone(v) {
+    let d = v.replace(/\D/g, "");
+    if (d.startsWith("00")) d = d.slice(2);
+    if (d.startsWith("221") && d.length === 12) d = d.slice(3);
+    return /^7[05678]\d{7}$/.test(d) ? d : (d.length >= 8 ? "+" + d : null);
+  }
+
+  function show(id, bad) { $(id).classList.toggle("show", bad); return !bad; }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!WHATSAPP) return;
+    const nom = $("nom").value.trim();
+    const tel = normPhone($("tel").value);
+    const quartier = $("quartier").value.trim();
+    let ok = true;
+    ok = show("e-nom", nom.length < 3) && ok;
+    ok = show("e-tel", !tel) && ok;
+    ok = show("e-quartier", quartier.length < 2) && ok;
+    ok = show("e-ok", !$("ok").checked) && ok;
+    if (!ok) { form.querySelector(".err.show")?.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+
+    const gamme = form.querySelector("input[name=gamme]:checked").value;
+    const lignes = [
+      "Bonjour Natt Kër, je veux réserver ma place pour la tontine chambre à coucher.",
+      "",
+      "Nom : " + nom,
+      "WhatsApp : " + tel,
+      "Quartier : " + quartier,
+      "Gamme : " + gamme,
+      "Garant : " + $("garant").value,
+    ];
+    if ($("source").value) lignes.push("Connu par : " + $("source").value);
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lignes.join("\n")), "_blank");
+  });
+
+  // Bouton collant sur mobile, caché quand le formulaire est visible.
+  const sticky = $("sticky");
+  const io = new IntersectionObserver(([en]) => sticky.classList.toggle("show", !en.isIntersecting && window.scrollY > 300));
+  io.observe($("inscription"));
+  window.addEventListener("scroll", () => {
+    const r = $("inscription").getBoundingClientRect();
+    sticky.classList.toggle("show", window.scrollY > 300 && (r.top > innerHeight || r.bottom < 0));
+  }, {passive:true});
+</script>
+</body>
+</html>
