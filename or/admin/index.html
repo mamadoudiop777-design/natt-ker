@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration — Tontine Or (démo)</title>
+<style>
+  :root{
+    --bg:#F4F1EA; --card:#FFFFFF; --ink:#2A2114; --muted:#6B5F4D;
+    --or:#A8741A; --or-dark:#7E5612; --or-light:#F5EBD3; --vert:#1F7A5A; --vert-light:#E3F1EA;
+    --rouge:#B42318; --rouge-light:#FDECEA; --line:#EBE2CF; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .demo{background:#2A2114;color:#F5EBD3;font-size:.8rem;text-align:center;padding:6px 10px}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.1rem}
+  .logo span{color:var(--or)}
+  .logo small{font-weight:600;color:var(--muted);font-size:.8rem;margin-left:8px}
+  .who{font-size:.88rem;color:var(--muted)}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 48px}
+  h1{font-size:1.35rem;margin:4px 0 2px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+  h2{font-size:1rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h2 small{font-weight:500;color:var(--muted);font-size:.8rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+  @media(min-width:900px){.kpis{grid-template-columns:repeat(5,1fr)}}
+  .kpi .label{font-size:.8rem;color:var(--muted)}
+  .kpi .val{font-size:1.6rem;font-weight:800;margin:2px 0}
+  .kpi .note{font-size:.78rem;color:var(--muted)}
+  .kpi.hl{background:linear-gradient(135deg,#C79531,#8A5E14);color:#FFF8E6;border:0}
+  .kpi.hl .label,.kpi.hl .note{color:#F5EBD3}
+
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:1.35fr 1fr}}
+  .stack{display:grid;gap:16px;align-content:start}
+
+  .group{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .group:first-of-type{margin-top:0}
+  .g-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .g-head b{font-size:.98rem}
+  .g-head span{font-size:.8rem;color:var(--muted)}
+  .meter{height:10px;border-radius:999px;background:var(--or-light);overflow:hidden;margin:8px 0 6px}
+  .meter i{display:block;height:100%;background:var(--vert);border-radius:999px;transition:width .3s}
+  .g-foot{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);gap:8px;flex-wrap:wrap}
+  .dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+  .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--or-light);color:var(--or-dark);border:1.5px dashed #D9C79E}
+  .dot.paid{background:var(--vert);color:#fff;border:1.5px solid var(--vert)}
+  .dot.won{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--or)}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:.76rem;padding:0 8px 6px 0;white-space:nowrap}
+  td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:middle}
+  td.r,th.r{text-align:right}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.wave{background:#E6F4FF;color:#0B5CAD}
+  .tag.om{background:#FFF1E6;color:#B5530B}
+  .tag.ok{background:var(--vert-light);color:#145C43}
+  .tag.wait{background:var(--or-light);color:var(--or-dark)}
+  .tag.late{background:var(--rouge-light);color:var(--rouge)}
+
+  .btn{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82rem;cursor:pointer;background:var(--or);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--or-dark)}
+  .btn.ghost{background:transparent;color:var(--or-dark);border:1.5px solid var(--or)}
+  .btn.ghost:hover{background:var(--or-light)}
+  .btn.green{background:#1DA851}
+  .btn.big{width:100%;padding:12px;font-size:.95rem}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .rate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rate-row input{width:120px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-weight:700}
+  .rate-row input:focus{outline:none;border-color:var(--or)}
+  .calc{margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .calc b{color:var(--ink)}
+
+  .draw-box{background:var(--or-light);border-radius:12px;padding:14px;text-align:center;margin:10px 0}
+  .draw-name{font-size:1.4rem;font-weight:800;min-height:1.6em;margin:4px 0}
+  .draw-box small{color:var(--muted)}
+  .eligible{font-size:.82rem;color:var(--muted);margin:0 0 6px}
+
+  .progress-sm{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:10px}
+  .progress-sm .meter{flex:1;margin:0}
+
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#2A2114;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:20}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="demo">Démo : toutes les données de cette page sont fictives.</div>
+<header>
+  <div class="bar">
+    <div class="logo">Tontine <span>Or</span><small>Administration</small></div>
+    <div class="who">Connecté : Bijouterie partenaire · mardi 8 décembre 2026</div>
+  </div>
+</header>
+
+<main>
+  <h1>Tableau de bord · décembre 2026</h1>
+  <p class="sub">Échéance du mois : 30 décembre · prochain tirage : 31 décembre, 20 h</p>
+
+  <!-- Indicateurs -->
+  <section class="kpis" aria-label="Indicateurs du mois">
+    <div class="card kpi"><div class="label">Membres actifs</div><div class="val">20</div><div class="note">2 groupes en cours</div></div>
+    <div class="card kpi"><div class="label">Cotisations reçues (déc.)</div><div class="val" id="k-paid">13 / 20</div><div class="note">7 en attente avant le 30</div></div>
+    <div class="card kpi hl"><div class="label">Encaissé ce mois</div><div class="val" id="k-cash">1 220 000 F</div><div class="note" id="k-expected">sur 1 830 000 F attendus</div></div>
+    <div class="card kpi"><div class="label">Inscrits en attente</div><div class="val">13</div><div class="note">pour former le groupe 3</div></div>
+    <div class="card kpi"><div class="label">Retards &gt; 30 jours</div><div class="val" style="color:var(--vert)">0</div><div class="note">aucune mise en demeure</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="stack">
+
+      <!-- Groupes -->
+      <section class="card" aria-labelledby="t-groups">
+        <h2 id="t-groups">Groupes en cours <small>vert = a cotisé · entouré = a déjà reçu son bijou</small></h2>
+        <div class="group">
+          <div class="g-head"><b>Groupe 1 · Parure 20 g</b><span>mois 4 / 10 · sept. 2026 → juin 2027</span></div>
+          <div class="meter"><i id="m1" style="width:70%"></i></div>
+          <div class="g-foot"><span><b style="color:var(--ink)">7 / 10</b> cotisations · 14 g sur 20 g</span><span id="g1-amount">2 g × 61 000 F = 122 000 F par membre</span></div>
+          <div class="dots" id="dots1"></div>
+        </div>
+        <div class="group">
+          <div class="g-head"><b>Groupe 2 · Bracelet 10 g</b><span>mois 1 / 10 · déc. 2026 → sept. 2027</span></div>
+          <div class="meter"><i id="m2" style="width:60%"></i></div>
+          <div class="g-foot"><span><b style="color:var(--ink)">6 / 10</b> cotisations · 6 g sur 10 g</span><span id="g2-amount">1 g × 61 000 F = 61 000 F par membre</span></div>
+          <div class="dots" id="dots2"></div>
+        </div>
+      </section>
+
+      <!-- Paiements -->
+      <section class="card" aria-labelledby="t-pay">
+        <h2 id="t-pay">Derniers paiements <small>versés directement sur le compte du bijoutier</small></h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Membre</th><th>Groupe</th><th class="r">Montant</th><th>Moyen</th></tr></thead>
+            <tbody>
+              <tr><td>8 déc.</td><td>Mame Diarra Cissé</td><td>G2 · n° 3</td><td class="r">61 000 F</td><td><span class="tag om">Orange Money</span></td></tr>
+              <tr><td>7 déc.</td><td>Astou Mbaye</td><td>G1 · n° 9</td><td class="r">122 000 F</td><td><span class="tag wave">Wave</span></td></tr>
+              <tr><td>7 déc.</td><td>Bineta Faye</td><td>G2 · n° 7</td><td class="r">61 000 F</td><td><span class="tag wave">Wave</span></td></tr>
+              <tr><td>6 déc.</td><td>Awa Ndiaye</td><td>G1 · n° 7</td><td class="r">122 000 F</td><td><span class="tag wave">Wave</span></td></tr>
+              <tr><td>5 déc.</td><td>Ndeye Gueye</td><td>G1 · n° 5</td><td class="r">122 000 F</td><td><span class="tag om">Orange Money</span></td></tr>
+              <tr><td>4 déc.</td><td>Khady Fall</td><td>G1 · n° 3</td><td class="r">122 000 F</td><td><span class="tag wave">Wave</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- À relancer -->
+      <section class="card" aria-labelledby="t-late">
+        <h2 id="t-late">À relancer avant le 30 décembre <small>7 membres</small></h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Membre</th><th>Groupe</th><th class="r">Reste à payer</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="late"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+
+      <!-- Tirage -->
+      <section class="card" aria-labelledby="t-draw">
+        <h2 id="t-draw">Tirage n° 4 · Groupe 1 <small>31 déc., 20 h</small></h2>
+        <p class="eligible">En lice : les membres à jour qui n'ont pas encore reçu leur bijou (n° <span id="elig"></span>).</p>
+        <div class="draw-box" aria-live="polite">
+          <small>Gagnante du mois</small>
+          <div class="draw-name" id="draw-name">—</div>
+          <small id="draw-sub">Le tirage se lance en direct, devant tout le monde.</small>
+        </div>
+        <button class="btn big" id="draw-btn">Lancer le tirage (démo)</button>
+      </section>
+
+      <!-- Cours -->
+      <section class="card" aria-labelledby="t-rate">
+        <h2 id="t-rate">Cours de janvier <small>à annoncer le 25 déc.</small></h2>
+        <div class="rate-row">
+          <label for="rate" class="small">Or 18 carats (F / g)</label>
+          <input id="rate" type="number" value="55000" step="500" min="1000">
+          <span class="small">+ façon 6 000 F / g</span>
+        </div>
+        <div class="calc" id="calc"></div>
+        <button class="btn green big" id="announce" style="margin-top:12px">Annoncer le montant aux 20 membres</button>
+      </section>
+
+      <!-- Inscriptions -->
+      <section class="card" aria-labelledby="t-new">
+        <h2 id="t-new">Nouvelles inscriptions <small>depuis la page Tontine Or</small></h2>
+        <div class="progress-sm"><span>Groupe 3 · Parure</span><div class="meter"><i style="width:60%"></i></div><span><b style="color:var(--ink)">6 / 10</b></span></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Nom</th><th>Formule</th><th>Garant</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>8 déc.</td><td>Oumy Sène<br><small class="muted">Grand Yoff</small></td><td>Parure 20 g</td><td><span class="tag ok">Oui</span></td><td><button class="btn ghost" data-toast="Oumy Sène ajoutée au groupe 3 (7 / 10)">Ajouter</button></td></tr>
+              <tr><td>7 déc.</td><td>Fatoumata Kane<br><small class="muted">Parcelles</small></td><td>Parure 20 g</td><td><span class="tag wait">Pas encore</span></td><td><button class="btn ghost" data-toast="Message WhatsApp préparé pour Fatoumata Kane : demande de garant">Relancer</button></td></tr>
+              <tr><td>6 déc.</td><td>Aïssatou Ba<br><small class="muted">Médina</small></td><td>Grande parure 40 g</td><td><span class="tag ok">Oui</span></td><td><button class="btn ghost" data-toast="Aïssatou Ba mise en liste pour un groupe Grande parure (1 / 10)">Ajouter</button></td></tr>
+              <tr><td>5 déc.</td><td>Yacine Thiam<br><small class="muted">Rufisque</small></td><td>Bracelet 10 g</td><td><span class="tag ok">Oui</span></td><td><button class="btn ghost" data-toast="Yacine Thiam ajoutée à la liste d'attente Bracelet">Ajouter</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Commission -->
+      <section class="card" aria-labelledby="t-com">
+        <h2 id="t-com">Commission de l'organisateur <small>exemple à 4 %</small></h2>
+        <div class="calc" style="margin:0">Sur les encaissements de décembre : <b id="com">48 800 F</b><br>Frais d'inscription reçus (groupe 2) : <b>25 000 F</b></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " F";
+  const toastEl = document.getElementById("toast");
+  let tTimer;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove("show"), 2600); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-toast]"); if (b) toast(b.dataset.toast); });
+
+  // Données fictives
+  const G1 = {
+    names: ["Fatou Sow","Mariama Ba","Khady Fall","Aminata Diallo","Ndeye Gueye","Coumba Sarr","Awa Ndiaye","Rokhaya Diop","Astou Mbaye","Seynabou Ndour"],
+    paid: [1,2,3,4,5,7,9], won: [4,9,2], grams: 2
+  };
+  const G2 = {
+    names: ["Adja Sy","Marème Diouf","Mame Diarra Cissé","Nafi Seck","Penda Kâ","Sokhna Lo","Bineta Faye","Dieynaba Touré","Maïmouna Camara","Rama Wade"],
+    paid: [1,3,4,7,8,10], won: [], grams: 1
+  };
+  const FACON = 6000;
+
+  function dots(id, g) {
+    const el = document.getElementById(id);
+    el.innerHTML = g.names.map((n, i) => {
+      const k = i + 1;
+      return `<div class="dot${g.paid.includes(k) ? " paid" : ""}${g.won.includes(k) ? " won" : ""}" title="n° ${k} · ${n}">${k}</div>`;
+    }).join("");
+  }
+  dots("dots1", G1); dots("dots2", G2);
+
+  // À relancer
+  const DEC = 55000 + FACON;
+  const late = [];
+  [[G1, "G1"], [G2, "G2"]].forEach(([g, lab]) => g.names.forEach((n, i) => {
+    if (!g.paid.includes(i + 1)) late.push([n, `${lab} · n° ${i + 1}`, g.grams * DEC]);
+  }));
+  document.getElementById("late").innerHTML = late.map(([n, grp, amt]) =>
+    `<tr><td>${n}</td><td>${grp}</td><td class="r">${fmt(amt)}</td><td><span class="tag wait">J-22</span></td>
+     <td class="r"><button class="btn ghost" data-toast="Rappel WhatsApp préparé pour ${n} : ${fmt(amt)} avant le 30 décembre">Relancer</button></td></tr>`).join("");
+
+  // Tirage
+  const elig = G1.names.map((_, i) => i + 1).filter((k) => G1.paid.includes(k) && !G1.won.includes(k));
+  document.getElementById("elig").textContent = elig.join(", ");
+  const drawBtn = document.getElementById("draw-btn"), drawName = document.getElementById("draw-name"), drawSub = document.getElementById("draw-sub");
+  drawBtn.addEventListener("click", () => {
+    drawBtn.disabled = true; drawSub.textContent = "Tirage en cours…";
+    let n = 0;
+    const spin = setInterval(() => {
+      const k = elig[Math.floor(Math.random() * elig.length)];
+      drawName.textContent = `n° ${k} · ${G1.names[k - 1]}`;
+      if (++n > 18) {
+        clearInterval(spin);
+        drawSub.textContent = "Remise du bijou à la boutique le 5 janvier, avec pesée. Les membres sont prévenus.";
+        drawBtn.disabled = false; drawBtn.textContent = "Relancer le tirage (démo)";
+      }
+    }, 90);
+  });
+
+  // Cours du mois → montants
+  const rate = document.getElementById("rate"), calc = document.getElementById("calc");
+  function recalc() {
+    const r = Math.max(0, Number(rate.value) || 0), perG = r + FACON;
+    calc.innerHTML = `Groupe 1 (2 g) : <b>${fmt(2 * perG)}</b> par membre<br>Groupe 2 (1 g) : <b>${fmt(perG)}</b> par membre<br>Total attendu en janvier : <b>${fmt(10 * 2 * perG + 10 * perG)}</b>`;
+  }
+  rate.addEventListener("input", recalc); recalc();
+  document.getElementById("announce").addEventListener("click", () => {
+    const perG = (Number(rate.value) || 0) + FACON;
+    toast(`Message préparé pour les 20 membres : cotisation de janvier = ${fmt(2 * perG)} (G1) et ${fmt(perG)} (G2).`);
+  });
+</script>
+</body>
+</html>

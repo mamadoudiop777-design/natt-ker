@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon espace — Tontine Or (démo)</title>
+<style>
+  :root{
+    --bg:#F7F3EA; --card:#FFFFFF; --ink:#2A2114; --muted:#6B5F4D;
+    --or:#A8741A; --or-dark:#7E5612; --or-light:#F5EBD3; --vert:#1F7A5A; --vert-light:#E3F1EA; --line:#EBE2CF;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .app{max-width:480px;margin:0 auto;padding:14px 16px 40px}
+  .demo{background:#2A2114;color:#F5EBD3;font-size:.8rem;text-align:center;padding:6px 10px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
+  .logo{font-weight:800;font-size:1.1rem}
+  .logo span{color:var(--or)}
+  .hello{font-size:.92rem;color:var(--muted)}
+  h2{font-size:1.02rem;margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  .muted{color:var(--muted)}
+  .small{font-size:.85rem}
+
+  /* Carte de membre */
+  .member{position:relative;overflow:hidden;color:#FFF8E6;border:0;
+    background:linear-gradient(135deg,#C79531 0%,#A8741A 45%,#6F4B0F 100%);box-shadow:0 14px 30px -16px rgba(111,75,15,.7)}
+  .member::after{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .member .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+  .member .brand{font-weight:800;letter-spacing:.02em}
+  .member .name{font-size:1.35rem;font-weight:800;margin:14px 0 2px}
+  .member .num{font-family:ui-monospace,Menlo,monospace;font-size:.92rem;opacity:.9}
+  .member dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:14px 0 0;font-size:.85rem}
+  .member dt{opacity:.75}
+  .member dd{margin:0;font-weight:700}
+  .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .pill.ok{background:#E3F1EA;color:#145C43}
+  .qr{background:#fff;border-radius:10px;padding:6px;width:92px;height:92px;flex:none}
+  .qr-note{position:relative;z-index:1;font-size:.75rem;opacity:.8;margin-top:10px}
+
+  /* Barres */
+  .bar{height:12px;border-radius:999px;background:var(--or-light);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D9A93E,#A8741A)}
+  .bar.green i{background:var(--vert)}
+  .kpi{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
+  .kpi b{font-size:1.5rem}
+
+  /* Jauge du groupe */
+  .seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0 10px}
+  .seat{aspect-ratio:1;border-radius:50%;background:var(--or-light);border:2px dashed #D9C79E}
+  .seat.paid{background:var(--vert);border:2px solid var(--vert)}
+  .seat.me{outline:3px solid var(--or);outline-offset:2px}
+  .legend{display:flex;gap:14px;font-size:.8rem;color:var(--muted)}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .legend .l-paid::before{background:var(--vert)}
+  .legend .l-wait::before{background:var(--or-light);border:1px dashed #C9B380}
+  .missing{margin-top:10px;background:#FFF6E0;border-radius:10px;padding:10px 12px;font-size:.9rem}
+
+  /* Tirage */
+  .draw{display:flex;gap:14px;align-items:center}
+  .count{display:flex;gap:6px}
+  .count div{background:var(--or-light);border-radius:10px;padding:8px 6px;min-width:48px;text-align:center}
+  .count b{display:block;font-size:1.25rem}
+  .count small{font-size:.7rem;color:var(--muted)}
+  .live{display:block;margin-top:12px;text-align:center;text-decoration:none;font-weight:700;background:var(--or);color:#fff;padding:12px;border-radius:12px}
+
+  /* Listes */
+  ul.list{list-style:none;margin:0;padding:0}
+  ul.list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  ul.list li:first-child{border-top:0;padding-top:2px}
+  .date{flex:none;width:52px;text-align:center;background:var(--or-light);border-radius:10px;padding:5px 0;line-height:1.1}
+  .date b{display:block;font-size:1.1rem}
+  .date small{font-size:.7rem;text-transform:uppercase;color:var(--or-dark);font-weight:700}
+  .ev b{font-size:.95rem}
+  .ev div{font-size:.85rem;color:var(--muted)}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:.78rem;padding:0 0 6px}
+  td{padding:8px 0;border-top:1px solid var(--line)}
+  td.r,th.r{text-align:right}
+  .tick{color:var(--vert);font-weight:800}
+
+  .rate{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:4px 0}
+  .rate.total{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:1rem}
+  .foot{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="demo">Démo : toutes les données de cette page sont fictives.</div>
+<div class="app">
+
+  <div class="top">
+    <div class="logo">Tontine <span>Or</span></div>
+    <div class="hello">Bonjour Awa 👋</div>
+  </div>
+
+  <!-- 1. Carte de membre -->
+  <section class="card member" aria-label="Carte de membre">
+    <div class="row">
+      <div>
+        <div class="brand">TONTINE OR · CARTE DE MEMBRE</div>
+        <div class="name">Awa Ndiaye</div>
+        <div class="num">N° TOR-01-07</div>
+      </div>
+      <svg class="qr" id="qr" viewBox="0 0 25 25" role="img" aria-label="QR code de la carte de membre (démonstration)"></svg>
+    </div>
+    <dl>
+      <dt>Groupe</dt><dd>n° 1 · 10 membres</dd>
+      <dt>Formule</dt><dd>Parure 20 g</dd>
+      <dt>Cycle</dt><dd>sept. 2026 → juin 2027</dd>
+      <dt>Statut</dt><dd><span class="pill ok">À jour</span></dd>
+    </dl>
+    <div class="qr-note">À montrer à la boutique pour la remise et la pesée de ton bijou.</div>
+  </section>
+
+  <!-- 2. Mon avancement -->
+  <section class="card" aria-labelledby="t-me">
+    <h2 id="t-me">Mon avancement</h2>
+    <div class="kpi"><span><b>8 g</b> <span class="muted">sur 20 g payés</span></span><span class="muted small">4 / 10 mois</span></div>
+    <div class="bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><i style="width:40%"></i></div>
+    <p class="small muted" style="margin:10px 0 0">Ton bijou : <b style="color:var(--ink)">pas encore tiré au sort</b>. Tu fais partie des 7 membres encore en lice pour le tirage du 31 décembre.</p>
+  </section>
+
+  <!-- 3. Jauge du groupe -->
+  <section class="card" aria-labelledby="t-group">
+    <h2 id="t-group">Cotisations du groupe · décembre</h2>
+    <div class="kpi"><span><b>7</b> <span class="muted">sur 10 reçues</span></span><span class="muted small">14 g sur 20 g</span></div>
+    <div class="bar green" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><i style="width:70%"></i></div>
+    <div class="seats" id="seats" aria-hidden="true"></div>
+    <div class="legend"><span class="l-paid">a cotisé</span><span class="l-wait">en attente</span></div>
+    <div class="missing">Il manque <b>3 cotisations (6 g)</b> avant l'échéance du <b>30 décembre</b>. Les noms ne sont pas affichés.</div>
+  </section>
+
+  <!-- 4. Prochain tirage -->
+  <section class="card" aria-labelledby="t-draw">
+    <h2 id="t-draw">Prochain tirage au sort</h2>
+    <div class="draw">
+      <div>
+        <b>Jeudi 31 décembre, 20 h</b>
+        <div class="small muted">Tirage n° 4 · en direct sur TikTok et Facebook</div>
+      </div>
+    </div>
+    <div class="count" id="count" style="margin-top:12px" aria-live="polite"></div>
+    <a class="live" href="#" onclick="return false">Me rappeler le tirage</a>
+  </section>
+
+  <!-- 5. Agenda -->
+  <section class="card" aria-labelledby="t-agenda">
+    <h2 id="t-agenda">Prochains événements</h2>
+    <ul class="list">
+      <li><div class="date"><small>déc.</small><b>25</b></div><div class="ev"><b>Annonce du cours de janvier</b><div>Le montant de ta cotisation de janvier est publié dans le groupe.</div></div></li>
+      <li><div class="date"><small>déc.</small><b>30</b></div><div class="ev"><b>Échéance de décembre</b><div>Ta cotisation est déjà payée ✔</div></div></li>
+      <li><div class="date"><small>déc.</small><b>31</b></div><div class="ev"><b>Tirage n° 4 en direct</b><div>20 h, TikTok et Facebook.</div></div></li>
+      <li><div class="date"><small>janv.</small><b>5</b></div><div class="ev"><b>Remise du bijou de décembre</b><div>À la boutique du bijoutier, avec pesée.</div></div></li>
+    </ul>
+  </section>
+
+  <!-- 6. Cours du mois -->
+  <section class="card" aria-labelledby="t-rate">
+    <h2 id="t-rate">Ma cotisation de décembre</h2>
+    <div class="rate"><span>Poids du mois</span><span>2 g</span></div>
+    <div class="rate"><span>Cours de l'or 18 carats (annoncé le 25 nov.)</span><span>55 000 F / g</span></div>
+    <div class="rate"><span>Façon (exemple)</span><span>6 000 F / g</span></div>
+    <div class="rate total"><span>Total payé le 6 déc. par Wave</span><span>122 000 F</span></div>
+  </section>
+
+  <!-- 7. Mes paiements -->
+  <section class="card" aria-labelledby="t-pay">
+    <h2 id="t-pay">Mes paiements</h2>
+    <table>
+      <thead><tr><th>Mois</th><th>Poids</th><th class="r">Montant</th><th class="r">Payé le</th></tr></thead>
+      <tbody>
+        <tr><td>Décembre</td><td>2 g</td><td class="r">122 000 F</td><td class="r"><span class="tick">✔</span> 6 déc.</td></tr>
+        <tr><td>Novembre</td><td>2 g</td><td class="r">121 000 F</td><td class="r"><span class="tick">✔</span> 29 nov.</td></tr>
+        <tr><td>Octobre</td><td>2 g</td><td class="r">120 000 F</td><td class="r"><span class="tick">✔</span> 30 oct.</td></tr>
+        <tr><td>Septembre</td><td>2 g</td><td class="r">118 000 F</td><td class="r"><span class="tick">✔</span> 28 sept.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Tirages passés -->
+  <section class="card" aria-labelledby="t-hist">
+    <h2 id="t-hist">Tirages passés</h2>
+    <ul class="list">
+      <li><div class="date"><small>nov.</small><b>30</b></div><div class="ev"><b>Tirage n° 3 · membre n° 2</b><div>Parure remise le 5 déc. · 20,1 g pesés ✔</div></div></li>
+      <li><div class="date"><small>oct.</small><b>31</b></div><div class="ev"><b>Tirage n° 2 · membre n° 9</b><div>Parure remise le 4 nov. · 20,0 g pesés ✔</div></div></li>
+      <li><div class="date"><small>sept.</small><b>30</b></div><div class="ev"><b>Tirage n° 1 · membre n° 4</b><div>Parure remise le 6 oct. · 20,2 g pesés ✔</div></div></li>
+    </ul>
+  </section>
+
+  <p class="foot">Tontine Or · Dakar · Une question ? Écris-nous sur WhatsApp.</p>
+</div>
+
+<script>
+  // Jauge : 10 places, 7 ont cotisé ; la place de la membre connectée (n° 7) est entourée.
+  const paid = [1,2,3,4,5,7,9];
+  const seats = document.getElementById("seats");
+  for (let i = 1; i <= 10; i++) {
+    const d = document.createElement("div");
+    d.className = "seat" + (paid.includes(i) ? " paid" : "") + (i === 7 ? " me" : "");
+    seats.appendChild(d);
+  }
+
+  // Compte à rebours jusqu'au tirage (31 décembre 2026, 20 h, heure de Dakar = UTC).
+  const target = Date.UTC(2026, 11, 31, 20, 0, 0);
+  const count = document.getElementById("count");
+  function tick() {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const parts = [["jours", Math.floor(s / 86400)], ["heures", Math.floor(s % 86400 / 3600)], ["min", Math.floor(s % 3600 / 60)]];
+    count.innerHTML = parts.map(([l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
+  }
+  tick(); setInterval(tick, 30000);
+
+  // QR code de démonstration (motif décoratif, pas un vrai QR).
+  const svg = document.getElementById("qr");
+  const N = 25; let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let r = "";
+  const finder = (x, y) => r += `<rect x="${x}" y="${y}" width="7" height="7" fill="#2A2114"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2A2114"/>`;
+  const inFinder = (x, y) => (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inFinder(x, y) && rnd() > .5) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#2A2114"/>`;
+  finder(0, 0); finder(18, 0); finder(0, 18);
+  svg.innerHTML = r;
+</script>
+</body>
+</html>
