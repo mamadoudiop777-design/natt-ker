@@ -1,0 +1,54 @@
+/* Charte reprise de natt-ker (Tontine Or) : fond sable, or, vert pour ce qui est payé. */
+:root{
+  color-scheme:light;
+  --bg:#F4F1EA; --card:#FFFFFF; --ink:#2A2114; --muted:#6B5F4D;
+  --or:#A8741A; --or-dark:#7E5612; --or-light:#F5EBD3; --vert:#1F7A5A; --vert-light:#E3F1EA;
+  --rouge:#B42318; --rouge-light:#FDECEA; --line:#EBE2CF; --radius:16px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:clip}
+.demo{background:#2A2114;color:#F5EBD3;font-size:.8rem;text-align:center;padding:6px 10px}
+.demo a{color:#F5EBD3}
+.demo button{background:none;border:1px solid #6B5F4D;color:#F5EBD3;border-radius:8px;padding:2px 8px;margin-left:8px;cursor:pointer;font-size:.78rem}
+.logo{font-weight:800;font-size:1.1rem}
+.logo span{color:var(--or)}
+.logo small{font-weight:600;color:var(--muted);font-size:.8rem;margin-left:8px}
+h1{font-size:1.35rem;margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+h2{font-size:1rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font-weight:500;color:var(--muted);font-size:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.meter{height:10px;border-radius:999px;background:var(--or-light);overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--vert);border-radius:999px;transition:width .4s}
+.meter.or i{background:linear-gradient(90deg,#D9A93E,#A8741A)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:.76rem;padding:0 8px 6px 0;white-space:nowrap}
+td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tag.wave{background:#E6F4FF;color:#0B5CAD}
+.tag.om{background:#FFF1E6;color:#B5530B}
+.tag.vir{background:#EEF0F4;color:#3B4252}
+.tag.cash{background:#F1ECFB;color:#5B3FA0}
+.tag.ok{background:var(--vert-light);color:#145C43}
+.tag.wait{background:var(--or-light);color:var(--or-dark)}
+.tag.late{background:var(--rouge-light);color:var(--rouge)}
+.btn{border:0;border-radius:10px;padding:9px 12px;min-height:40px;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--or);color:#fff;white-space:nowrap;font-family:inherit}
+.btn:hover{background:var(--or-dark)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #D9A93E;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--or-dark);border:1.5px solid var(--or)}
+.btn.ghost:hover{background:var(--or-light)}
+.btn.green{background:var(--vert)} .btn.green:hover{background:#145C43}
+.btn.red{background:transparent;color:var(--rouge);border:1.5px solid #E7B4AE}
+.btn.big{width:100%;padding:12px;font-size:.95rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label.f{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.nofunds{display:flex;gap:10px;align-items:flex-start;background:var(--vert-light);color:#145C43;border-radius:12px;padding:10px 12px;font-size:.86rem}
+.nofunds b{color:#0F4A35}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#2A2114;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

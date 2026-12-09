@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo coopérative d'habitat</title>
+<meta name="claude:search" content="Maquette cliquable d'un logiciel de gestion pour coopératives d'habitat et d'achat de terrain. On y ouvre l'espace du bureau (cotisations, validation des paiements, reçus, retards, terrains visités, annonces) ou l'espace d'un membre (sa cotisation, ses reçus, l'agenda). Charte sable et or, données fictives en francs CFA.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px 48px}
+  .hero{display:grid;gap:24px;align-items:center}
+  @media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+  .lead{font-size:1.05rem;color:var(--muted);max-width:34em}
+  .eyebrow{font-weight:700;color:var(--or-dark);font-size:.9rem}
+  .choices{display:grid;gap:14px}
+  .choice{display:block;text-decoration:none;color:inherit;border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--card);transition:transform .15s}
+  .choice:hover{transform:translateY(-2px)}
+  .choice.gold{background:linear-gradient(135deg,#C79531 0%,#A8741A 45%,#6F4B0F 100%);color:#FFF8E6;border:0;box-shadow:0 14px 30px -16px rgba(111,75,15,.7)}
+  .choice b{font-size:1.2rem;display:block;margin-bottom:4px}
+  .choice span{font-size:.92rem;opacity:.85}
+  .choice .go{display:inline-block;margin-top:12px;font-weight:800;opacity:1}
+  .points{display:grid;gap:14px;margin-top:36px}
+  @media(min-width:820px){.points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .points h3{margin:0 0 6px;font-size:1rem}
+  .points p{margin:0;font-size:.92rem;color:var(--muted)}
+  .foot{margin-top:28px;font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="demo">Démo : la coopérative, ses membres et tous les montants sont fictifs.</div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Natt Ker · coopératives d'habitat</div>
+      <h1>Gérez les cotisations de votre coopérative, sans jamais confier l'argent à personne d'autre</h1>
+      <p class="lead">Exemple : la coopérative Kër Jàmm, 48 membres à Pikine, qui cotisent 50 000 F par mois pour acheter ensemble un terrain. Ouvrez l'un des deux espaces.</p>
+    </div>
+    <div class="choices">
+      <a class="choice gold" href="bureau/"><b>Espace du bureau</b><span>Tableau de bord, paiements à valider, reçus, retards, terrains visités, annonces aux membres.</span><span class="go">Ouvrir comme trésorière →</span></a>
+      <a class="choice" href="membre/"><b>Espace membre</b><span>Ma cotisation, payer et déclarer, mes reçus, le total de la coopérative, l'agenda.</span><span class="go" style="color:var(--or-dark)">Ouvrir comme Moussa Diop →</span></a>
+    </div>
+  </div>
+  <div class="points">
+    <div class="card"><h3>Aucun fonds détenu</h3><p>Les membres paient sur le compte de la coopérative par Wave, Orange Money, virement, ou en espèces chez la trésorière. Le logiciel enregistre et contrôle.</p></div>
+    <div class="card"><h3>Un reçu pour chaque franc</h3><p>Reçus numérotés sans trou, envoyés par SMS, et un rapprochement avec le relevé bancaire qui montre tout écart.</p></div>
+    <div class="card"><h3>La vie privée d'abord</h3><p>Chaque membre voit sa situation et les totaux. Une liste nominative n'est possible qu'après un vote en assemblée générale.</p></div>
+  </div>
+  <p class="foot">Astuce pour la démonstration : déclarez un paiement dans l'espace membre, puis validez-le dans l'espace bureau. Le reçu apparaît chez le membre.</p>
+</div>
+</body>
+</html>

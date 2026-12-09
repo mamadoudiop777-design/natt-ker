@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace bureau — Kër Jàmm (démo)</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .who{font-size:.85rem;color:var(--muted)}
+  .who a{color:var(--or-dark);font-weight:700}
+  nav{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+  nav a{flex:none;padding:12px 12px 10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent}
+  nav a.on{color:var(--ink);border-color:var(--or)}
+  nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--rouge);color:#fff;font-size:.72rem;text-align:center}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 48px}
+  .view{display:none}.view.on{display:block}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  @media(min-width:900px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .kpi .label{font-size:.8rem;color:var(--muted)}
+  .kpi .val{font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:800;margin:2px 0;white-space:nowrap}
+  .kpi .note{font-size:.78rem;color:var(--muted)}
+  .kpi.hl{background:linear-gradient(135deg,#C79531,#8A5E14);color:#FFF8E6;border:0}
+  .kpi.hl .label,.kpi.hl .note{color:#F5EBD3}
+  .kpi.hl .meter{background:rgba(255,255,255,.25)} .kpi.hl .meter i{background:#FFF8E6}
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+  .stack{display:grid;gap:16px;align-content:start}
+  .calc{font-size:.88rem}
+  .calc .l{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
+  .calc .l:first-child{border-top:0}
+  .calc .l b{white-space:nowrap}
+  .calc .tot{border-top:2px solid var(--ink);font-weight:800}
+  .ev{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .ev:first-of-type{border-top:0}
+  .ev .d{font-weight:800;font-size:.85rem} .ev .d small{display:block;color:var(--muted);font-weight:500}
+  .ev .t{font-weight:700;font-size:.92rem}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .filters input{flex:1 1 200px;width:auto}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:38px}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .recu{border:1.5px dashed var(--or);border-radius:12px;padding:14px;background:#FFFCF5;font-size:.88rem;margin-top:12px}
+  .recu .no{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+  .two{display:grid;gap:10px}
+  @media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+  .count{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .count b{color:var(--ink)}
+  .radio{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+  .radio input{width:auto;margin-top:3px}
+  .radio.dis{opacity:.6;cursor:not-allowed}
+  .empty{color:var(--muted);font-size:.88rem;padding:10px 0}
+  .log{font-size:.84rem;border-top:1px solid var(--line);padding:7px 0}
+  .log small{color:var(--muted);display:block}
+  @media(max-width:600px){table{font-size:13px}.stack-t thead{display:none}.stack-t tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack-t td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack-t td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:.78rem}.stack-t td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Démo : toutes les données sont fictives et rien n'est envoyé. <button id="reset" type="button">Réinitialiser la démo</button></div>
+<header>
+  <div class="bar">
+    <div class="logo">Kër <span>Jàmm</span><small>Espace bureau</small></div>
+    <div class="who">Connectée : Aïda Ndiaye, trésorière · <span id="today"></span> · <a href="../membre/">Voir l'espace membre</a></div>
+  </div>
+  <nav id="nav">
+    <a href="#tableau">Tableau de bord</a>
+    <a href="#membres">Membres</a>
+    <a href="#paiements">Paiements <span class="badge" id="nb-att"></span></a>
+    <a href="#rapports">Terrains et rapports</a>
+    <a href="#communication">Communication</a>
+    <a href="#parametres">Paramètres</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ TABLEAU DE BORD ============ -->
+  <section class="view" id="v-tableau">
+    <h1>Tableau de bord · décembre 2026</h1>
+    <p class="sub">Mois 12 sur 30 · échéance de décembre le 10 · assemblée générale le 20 décembre</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <h2>Paiements à valider <small>déclarés par les membres, déjà arrivés sur le compte</small></h2>
+          <div id="att-dash"></div>
+        </section>
+        <section class="card">
+          <h2>En retard <small id="late-sub"></small></h2>
+          <div class="scroll"><table class="stack-t"><thead><tr><th>Membre</th><th>Payé à ce jour</th><th class="r">Arriéré</th><th>Retard</th><th></th></tr></thead><tbody id="late"></tbody></table></div>
+          <button class="btn ghost" style="margin-top:10px" id="relance-all">Relancer les membres en retard par SMS</button>
+        </section>
+        <section class="card">
+          <h2>Derniers reçus <small>versés directement sur le compte de la coopérative</small></h2>
+          <div class="scroll"><table class="stack-t"><thead><tr><th>Reçu</th><th>Date</th><th>Membre</th><th class="r">Montant</th><th>Moyen</th></tr></thead><tbody id="recus-dash"></tbody></table></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card">
+          <h2>Rapprochement bancaire <small>reçus enregistrés ↔ compte</small></h2>
+          <div class="calc" id="rappro"></div>
+        </section>
+        <section class="card">
+          <h2>Prochains événements</h2>
+          <div id="ev-dash"></div>
+        </section>
+        <section class="card">
+          <h2>Recherche de terrain <small><a href="#rapports" style="color:var(--or-dark)">voir le rapport</a></small></h2>
+          <div id="terr-dash" class="small"></div>
+        </section>
+        <section class="card">
+          <h2>Journal des actions <small>qui a fait quoi, non modifiable</small></h2>
+          <div id="journal"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMBRES ============ -->
+  <section class="view" id="v-membres">
+    <h1>Membres</h1>
+    <p class="sub" id="mem-sub"></p>
+    <section class="card">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Rechercher un nom ou un quartier" aria-label="Rechercher un membre">
+        <button class="chip on" data-f="tous">Tous</button>
+        <button class="chip" data-f="jour">À jour</button>
+        <button class="chip" data-f="dec">Décembre à payer</button>
+        <button class="chip" data-f="retard">En retard</button>
+        <button class="btn" data-toast="Démo : un code d'invitation serait envoyé par SMS au nouveau membre.">Inviter un membre</button>
+      </div>
+      <div class="scroll"><table class="stack-t"><thead><tr><th>N°</th><th>Membre</th><th>Quartier</th><th class="r">Versé</th><th class="r">Reste sur 30 mois</th><th>Statut</th><th>Moyen habituel</th></tr></thead><tbody id="mem"></tbody></table></div>
+    </section>
+  </section>
+
+  <!-- ============ PAIEMENTS ============ -->
+  <section class="view" id="v-paiements">
+    <h1>Paiements et reçus</h1>
+    <p class="sub">La trésorière valide chaque déclaration après l'avoir vue sur le compte. Les espèces sont saisies ici, puis déposées en banque.</p>
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <h2>À valider <small>Wave, Orange Money, virement</small></h2>
+          <div id="att-pay"></div>
+        </section>
+        <section class="card">
+          <h2>Reçus émis <small>numérotés sans trou, jamais modifiés : une erreur s'annule par un reçu d'annulation</small></h2>
+          <div class="scroll"><table class="stack-t"><thead><tr><th>Reçu</th><th>Date</th><th>Membre</th><th class="r">Montant</th><th>Moyen</th></tr></thead><tbody id="recus-all"></tbody></table></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card">
+          <h2>Saisir un paiement en espèces</h2>
+          <form id="cash-form">
+            <label class="f" for="c-m">Membre</label>
+            <select id="c-m"></select>
+            <div class="two">
+              <div><label class="f" for="c-n">Nombre de mensualités</label>
+                <select id="c-n"><option value="1">1 mois · 50 000 F</option><option value="2">2 mois · 100 000 F</option><option value="3">3 mois · 150 000 F</option></select></div>
+              <div><label class="f" for="c-d">Date de réception</label><input id="c-d" value="9 déc. 2026"></div>
+            </div>
+            <button class="btn green big" style="margin-top:12px">Enregistrer et émettre le reçu</button>
+          </form>
+          <div id="recu-prev"></div>
+        </section>
+        <section class="card">
+          <div class="nofunds"><span>●</span><div><b>La plateforme ne touche jamais l'argent.</b> Chaque membre paie sur le compte de la coopérative (Wave, Orange Money, virement) ou remet les espèces à la trésorière. Le logiciel enregistre, contrôle et émet les reçus.</div></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RAPPORTS ============ -->
+  <section class="view" id="v-rapports">
+    <h1>Terrains visités et rapports</h1>
+    <p class="sub">Enveloppe de la coopérative : <b id="env"></b> pour le terrain, frais de notaire en plus (devis demandé).</p>
+    <section class="card" style="margin-bottom:16px">
+      <h2>Terrains visités en 2026 <small id="terr-sub"></small></h2>
+      <div class="scroll"><table class="stack-t"><thead><tr><th>Lieu</th><th>Visite</th><th class="r">Surface</th><th class="r">Prix demandé</th><th class="r">Prix au m²</th><th>Statut juridique</th><th>Avis du bureau</th></tr></thead><tbody id="terr"></tbody></table></div>
+      <p class="small muted" id="terr-calc" style="margin-bottom:0"></p>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <h2>Synthèse financière 2026 <small>pour l'AG du 20 décembre</small></h2>
+        <div class="calc" id="synth"></div>
+      </section>
+      <div class="stack">
+        <section class="card">
+          <h2>Exports</h2>
+          <p class="small muted" style="margin-top:0">Pour le commissaire aux comptes et l'assemblée générale.</p>
+          <button class="btn ghost big" id="csv">Copier l'état des cotisations (CSV)</button>
+          <button class="btn ghost big" style="margin-top:8px" data-toast="Démo : le rapport mensuel en PDF serait généré ici.">Rapport mensuel (PDF)</button>
+        </section>
+        <section class="card">
+          <h2>Comptes rendus de visite</h2>
+          <div id="cr" class="small"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMUNICATION ============ -->
+  <section class="view" id="v-communication">
+    <h1>Communication avec les membres</h1>
+    <p class="sub">Annonces, convocations et rappels. Chaque envoi est tracé dans le journal.</p>
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <h2>Nouvelle annonce</h2>
+          <form id="ann-form">
+            <label class="f" for="a-t">Titre</label>
+            <input id="a-t" value="Convocation à l'assemblée générale du 20 décembre">
+            <label class="f" for="a-m">Message</label>
+            <textarea id="a-m">AG ordinaire samedi 20 déc. à 16 h, salle de Pikine Nord. Ordre du jour : vote sur l'offre à Bayakh, comptes 2026, retards. Présence obligatoire ou procuration.</textarea>
+            <div class="two">
+              <div><label class="f" for="a-c">Canal</label>
+                <select id="a-c"><option value="sms">SMS + application</option><option value="wa">WhatsApp + application</option><option value="app">Application seulement</option></select></div>
+              <div><label class="f" for="a-d">Destinataires</label>
+                <select id="a-d"><option value="tous">Tous les membres</option><option value="retard">Membres en retard</option><option value="dec">Décembre à payer</option><option value="bureau">Bureau</option></select></div>
+            </div>
+            <div class="count" id="a-count"></div>
+            <button class="btn green big" style="margin-top:12px">Envoyer l'annonce</button>
+          </form>
+        </section>
+        <section class="card">
+          <h2>Annonces envoyées</h2>
+          <div id="ann"></div>
+        </section>
+      </div>
+      <section class="card">
+        <h2>Événements <small>inscriptions des membres</small></h2>
+        <div id="ev-com"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ PARAMÈTRES ============ -->
+  <section class="view" id="v-parametres">
+    <h1>Paramètres de la coopérative</h1>
+    <p class="sub">Modifiables par le président et la trésorière. Toute modification est tracée.</p>
+    <div class="grid">
+      <div class="stack">
+        <section class="card">
+          <h2>Ce que les membres voient <small>vie privée</small></h2>
+          <label class="radio"><input type="radio" name="vis" value="agr" checked><span><b>Totaux seulement</b> (par défaut)<br><span class="small muted">Chaque membre voit sa situation et le total de la coopérative. Personne ne voit la situation d'un autre.</span></span></label>
+          <label class="radio"><input type="radio" name="vis" value="ano"><span><b>Liste anonyme</b><br><span class="small muted">Les membres voient combien de personnes sont à jour, sans les noms.</span></span></label>
+          <label class="radio dis"><input type="radio" name="vis" value="nom" disabled><span><b>Liste nominative</b><br><span class="small muted">Seulement après un vote de l'assemblée générale et l'accord écrit de chaque membre.</span></span></label>
+        </section>
+        <section class="card">
+          <h2>Bureau et droits</h2>
+          <div class="scroll"><table class="stack-t"><thead><tr><th>Nom</th><th>Rôle</th><th>Peut faire</th></tr></thead><tbody id="bur"></tbody></table></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card">
+          <h2>Règles de cotisation</h2>
+          <div class="calc" id="regles"></div>
+        </section>
+        <section class="card">
+          <h2>Où les membres paient</h2>
+          <div class="calc" id="comptes"></div>
+          <div class="nofunds" style="margin-top:12px"><span>●</span><div>Ces comptes appartiennent à la coopérative. <b>Natt Ker ne détient aucun fonds</b> et ne peut faire aucun retrait.</div></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="../data.js"></script>
+<script>
+{
+  const D = window.COOPDEMO, { COOP, M, BUREAU, MOYENS, S, fmt, pct, esc } = D;
+  const $ = (id) => document.getElementById(id);
+  const toastEl = $("toast"); let tT;
+  const toast = (m) => { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tT); tT = setTimeout(() => toastEl.classList.remove("show"), 3200); };
+  const tag = (mo) => `<span class="tag ${mo}">${MOYENS[mo]}</span>`;
+  const nomRole = (n) => esc(D.membre(n).nom) + (BUREAU[n] ? ` <span class="tag wait">${BUREAU[n]}</span>` : "");
+  $("today").textContent = COOP.aujourdhui;
+  const c = COOP.cotisation, mc = COOP.moisCourant;
+  let filtre = "tous";
+
+  function statut(p) {
+    if (p >= mc) return '<span class="tag ok">Décembre payé</span>';
+    if (p >= mc - 1) return '<span class="tag wait">Décembre à payer</span>';
+    const r = mc - 1 - p; return `<span class="tag late">${r} mois de retard</span>`;
+  }
+  function attenteHTML() {
+    const L = D.enAttente();
+    if (!L.length) return '<p class="empty">Rien à valider. Tous les paiements déclarés ont été pointés.</p>';
+    return `<div class="scroll"><table class="stack-t"><thead><tr><th>Date</th><th>Membre</th><th class="r">Montant</th><th>Moyen</th><th>Référence et preuve</th><th></th></tr></thead><tbody>` +
+      L.map((d) => `<tr><td>${esc(d.date)}</td><td>${nomRole(d.n)}</td><td class="r">${fmt(d.montant)}</td><td>${tag(d.moyen)}</td>
+        <td><small>${esc(d.ref)}<br><span class="muted">${esc(d.preuve)}</span></small></td>
+        <td class="r"><button class="btn green" data-val="${esc(d.id)}">Valider</button> <button class="btn red" data-rej="${esc(d.id)}">Rejeter</button></td></tr>`).join("") + "</tbody></table></div>";
+  }
+  function recusList() {
+    const extra = [];
+    D.DECLARATIONS.concat(S.declMembre).forEach((d) => { if (S.valides.includes(d.id)) { const r = S.recus && S.recus[d.id]; extra.push({ no: r, date: "9 déc.", n: d.n, montant: d.montant, moyen: d.moyen }); } });
+    S.cash.forEach((x) => extra.push({ no: x.no, date: x.date.replace(" 2026", ""), n: x.n, montant: x.montant, moyen: "cash" }));
+    return extra.sort((a, b) => b.no - a.no).concat(D.RECUS);
+  }
+  const recuRow = (r) => `<tr><td><b>n° ${String(r.no).padStart(4, "0")}</b></td><td>${esc(r.date)}</td><td>${esc(D.membre(r.n).nom)}</td><td class="r">${fmt(r.montant)}</td><td>${tag(r.moyen)}</td></tr>`;
+
+  function render() {
+    const s = D.stats();
+    $("nb-att").textContent = D.enAttente().length || "";
+    $("nb-att").style.display = D.enAttente().length ? "" : "none";
+    $("kpis").innerHTML = `
+      <div class="card kpi"><div class="label">Membres</div><div class="val">${M.length}</div><div class="note">dont 4 au bureau</div></div>
+      <div class="card kpi"><div class="label">À jour (novembre payé)</div><div class="val">${s.aJour} / ${M.length}</div><div class="note">${s.retards.length} en retard</div></div>
+      <div class="card kpi hl"><div class="label">Versé depuis janvier</div><div class="val">${fmt(s.encaisse)}</div><div class="meter"><i style="width:${(100 * s.encaisse / s.objectif).toFixed(1)}%"></i></div><div class="note">${pct(s.encaisse, s.objectif)} de l'objectif de ${fmt(s.objectif)}</div></div>
+      <div class="card kpi"><div class="label">Décembre payé</div><div class="val">${s.decPayes} / ${M.length}</div><div class="note">échéance demain, le 10</div></div>
+      <div class="card kpi"><div class="label">Arriérés</div><div class="val" style="color:var(--rouge)">${fmt(s.arrieres)}</div><div class="note">${s.retards.length} membres, avant décembre</div></div>`;
+    $("att-dash").innerHTML = $("att-pay").innerHTML = attenteHTML();
+    $("late-sub").textContent = `${s.retards.length} membres · ${fmt(s.arrieres)} d'arriérés`;
+    $("late").innerHTML = s.retards.sort((a, b) => a.payes - b.payes).map((r) => {
+      const ret = mc - 1 - r.payes;
+      return `<tr><td>${nomRole(r.n)}<br><small class="muted">${esc(r.quartier)}</small></td><td>${r.payes} mois sur ${mc}</td><td class="r">${fmt(ret * c)}</td>
+      <td><span class="tag late">${ret} mois</span>${ret >= 3 ? ' <span class="tag late">Convocation bureau</span>' : ""}</td>
+      <td class="r"><button class="btn ghost" data-toast="Démo : SMS préparé pour ${esc(r.nom)} : « Votre arriéré est de ${fmt(ret * c)}. Merci de régulariser avant l'AG du 20 décembre. »">Relancer</button></td></tr>`;
+    }).join("");
+    const R = recusList();
+    $("recus-dash").innerHTML = R.slice(0, 6).map(recuRow).join("");
+    $("recus-all").innerHTML = R.map(recuRow).join("");
+
+    const ecart = s.releve - s.solde;
+    $("rappro").innerHTML = `
+      <div class="l"><span>Reçus enregistrés depuis janvier</span><b>${fmt(s.encaisse)}</b></div>
+      <div class="l"><span>− Dépenses approuvées</span><b>${fmt(s.depenses)}</b></div>
+      <div class="l"><span>− Espèces en caisse, pas encore déposées</span><b>${fmt(s.caisse)}</b></div>
+      <div class="l"><span>+ Paiements arrivés, pas encore validés</span><b>${fmt(s.attente)}</b></div>
+      <div class="l tot"><span>Solde attendu sur le compte</span><b>${fmt(s.solde)}</b></div>
+      <div class="l"><span>Solde du relevé bancaire du jour</span><b>${fmt(s.releve)}</b></div>
+      <div class="l"><span>Écart</span><b style="color:${ecart ? "var(--rouge)" : "var(--vert)"}">${ecart ? fmt(ecart) + " à expliquer" : "0 F, les comptes concordent"}</b></div>`;
+
+    $("journal").innerHTML = S.journal.concat(D.JOURNAL).slice(0, 6).map((j) => `<div class="log">${esc(j.quoi)}<small>${esc(j.date)} · ${esc(j.qui)}</small></div>`).join("");
+
+    // Membres
+    const q = $("q").value.trim().toLowerCase();
+    const rows = s.rows.filter((r) => (!q || (r.nom + " " + r.quartier).toLowerCase().includes(q)) &&
+      (filtre === "tous" || (filtre === "jour" && r.payes >= mc - 1) || (filtre === "dec" && r.payes === mc - 1) || (filtre === "retard" && r.payes < mc - 1)));
+    $("mem-sub").textContent = `${M.length} membres · cotisation de ${fmt(c)} par mois pendant ${COOP.dureeMois} mois, soit ${fmt(COOP.objectifMembre)} par membre`;
+    $("mem").innerHTML = rows.map((r) => `<tr><td>${r.n}</td><td>${nomRole(r.n)}</td><td>${esc(r.quartier)}</td><td class="r">${fmt(r.payes * c)}</td>
+      <td class="r">${fmt(COOP.objectifMembre - r.payes * c)}</td><td>${statut(r.payes)}</td><td>${tag(r.moyen)}</td></tr>`).join("") ||
+      '<tr><td colspan="7" class="empty">Aucun membre ne correspond.</td></tr>';
+
+    $("c-m").innerHTML = M.map((m) => `<option value="${m.n}"${m.n === 31 ? " selected" : ""}>${m.n} · ${esc(m.nom)}</option>`).join("");
+
+    // Synthèse
+    $("synth").innerHTML = `
+      <div class="l"><span>Cotisations reçues (${s.totalMois} mensualités × ${fmt(c)})</span><b>${fmt(s.encaisse)}</b></div>` +
+      D.DEPENSES.map((d) => `<div class="l"><span>− ${esc(d.libelle)}</span><b>${fmt(d.montant)}</b></div>`).join("") + `
+      <div class="l tot"><span>Disponible pour l'achat du terrain</span><b>${fmt(s.encaisse - s.depenses)}</b></div>
+      <div class="l"><span>Mensualités dues jusqu'à novembre (${M.length} × ${mc - 1})</span><b>${M.length * (mc - 1)}</b></div>
+      <div class="l"><span>Mensualités échues payées (avances non comptées)</span><b>${s.echuesPayees}</b></div>
+      <div class="l"><span>Taux de recouvrement à fin novembre</span><b>${pct(s.echuesPayees, M.length * (mc - 1))}</b></div>`;
+
+    renderAnn();
+  }
+
+  // Terrains
+  const avis = { ok: '<span class="tag ok">Retenu, à confirmer</span>', wait: '<span class="tag wait">En attente</span>', no: '<span class="tag late">Écarté</span>' };
+  const T = D.TERRAINS, env = M.length * COOP.objectifMembre;
+  $("env").textContent = fmt(env) + ` (${M.length} membres × ${fmt(COOP.objectifMembre)})`;
+  $("terr-sub").textContent = `${T.length} visites · 1 retenu`;
+  $("terr").innerHTML = T.map((t) => `<tr><td><b>${esc(t.lieu)}</b></td><td>${esc(t.date)}</td><td class="r">${(t.m2 / 10000).toLocaleString("fr-FR")} ha</td>
+    <td class="r">${fmt(t.prix)}</td><td class="r">${fmt(t.prix / t.m2)}</td><td>${esc(t.statut)}</td><td>${avis[t.avis]}</td></tr>`).join("");
+  const B = T[0], parc = 250;
+  $("terr-calc").textContent = `Bayakh : ${fmt(B.prix)} ÷ ${B.m2.toLocaleString("fr-FR")} m² = ${fmt(B.prix / B.m2)} le m². ` +
+    `${M.length} parcelles de ${parc} m² = ${(M.length * parc).toLocaleString("fr-FR")} m², soit ${pct(M.length * parc, B.m2)} de la surface ; le reste va à la voirie et aux équipements. ` +
+    `Marge sur l'enveloppe : ${fmt(env)} − ${fmt(B.prix)} = ${fmt(env - B.prix)}, avant frais de notaire.`;
+  $("terr-dash").innerHTML = `<b>${T.length} terrains visités</b> depuis juillet. Retenu : <b>${esc(B.lieu)}</b>, ${(B.m2 / 10000).toLocaleString("fr-FR")} ha à ${fmt(B.prix)} (${fmt(B.prix / B.m2)} le m²), titre foncier en cours de vérification. Vote à l'AG du 20 décembre.`;
+  $("cr").innerHTML = T.map((t) => `<div class="log"><b>${esc(t.lieu)}</b> · ${esc(t.note)}<small>visite du ${esc(t.date)}</small></div>`).join("");
+
+  // Événements
+  const evHTML = (ins) => D.EVENEMENTS.map((e) => `<div class="ev"><div class="d">${esc(e.date)}<small>${esc(e.heure)}</small></div><div><div class="t">${esc(e.titre)}</div>
+    <div class="small muted">${esc(e.lieu)}${e.odj ? "<br>Ordre du jour : " + esc(e.odj) : ""}</div>
+    ${ins && e.inscrits != null ? `<div class="meter or"><i style="width:${(100 * e.inscrits / e.places).toFixed(0)}%"></i></div><div class="small muted">${e.inscrits} inscrits sur ${e.places} places</div>` : ""}</div></div>`).join("");
+  $("ev-dash").innerHTML = evHTML(false);
+  $("ev-com").innerHTML = evHTML(true) + '<button class="btn ghost big" style="margin-top:12px" data-toast="Démo : le formulaire de création d\'événement s\'ouvrirait ici.">Créer un événement</button>';
+
+  // Paramètres
+  $("bur").innerHTML = Object.entries(BUREAU).map(([n, r]) => `<tr><td>${esc(D.membre(+n).nom)}</td><td>${r}</td><td class="small">${
+    { "Président": "Tout voir, paramètres, annonces", "Trésorière": "Valider les paiements, saisir les espèces, reçus", "Secrétaire général": "Annonces, événements, comptes rendus", "Commissaire aux comptes": "Tout voir, exporter, rien modifier" }[r]}</td></tr>`).join("");
+  $("regles").innerHTML = `
+    <div class="l"><span>Cotisation mensuelle</span><b>${fmt(c)}</b></div>
+    <div class="l"><span>Échéance</span><b>le ${COOP.echeanceJour} de chaque mois</b></div>
+    <div class="l"><span>Durée</span><b>${COOP.dureeMois} mois (janv. 2026 → juin 2028)</b></div>
+    <div class="l"><span>Total par membre (${COOP.dureeMois} × ${fmt(c)})</span><b>${fmt(COOP.objectifMembre)}</b></div>
+    <div class="l"><span>Relance automatique</span><b>J-3, J+1 et J+15</b></div>
+    <div class="l"><span>Convocation par le bureau</span><b>à partir de 3 mois de retard</b></div>`;
+  $("comptes").innerHTML = `<div class="l"><span>Wave</span><b>${esc(COOP.wave)}</b></div><div class="l"><span>Orange Money</span><b>${esc(COOP.om)}</b></div>
+    <div class="l"><span>Virement</span><b>${esc(COOP.rib)}</b></div><div class="l"><span>Espèces</span><b>auprès de la trésorière, contre reçu</b></div>`;
+  document.querySelectorAll('input[name="vis"]').forEach((r) => r.addEventListener("change", () => {
+    D.log("Aïda Ndiaye (trésorière)", "Visibilité modifiée : " + (r.value === "agr" ? "totaux seulement" : "liste anonyme")); render();
+    toast("Réglage enregistré et tracé dans le journal.");
+  }));
+
+  // Communication
+  function destinataires() {
+    const s = D.stats(), v = $("a-d").value;
+    return v === "tous" ? M.length : v === "retard" ? s.retards.length : v === "dec" ? s.rows.filter((r) => r.payes === mc - 1).length : Object.keys(BUREAU).length;
+  }
+  function majCompte() {
+    const len = $("a-m").value.length, n = destinataires(), canal = $("a-c").value;
+    const seg = Math.max(1, Math.ceil(len / 153));
+    $("a-count").innerHTML = canal === "sms"
+      ? `${len} caractères → <b>${len <= 160 ? 1 : seg} SMS</b> par personne (160 caractères pour 1 SMS, 153 par SMS au-delà) × <b>${n}</b> destinataires = <b>${(len <= 160 ? 1 : seg) * n} SMS</b>`
+      : `<b>${n}</b> destinataires`;
+  }
+  ["a-m", "a-c", "a-d"].forEach((id) => $(id).addEventListener("input", majCompte));
+  function renderAnn() {
+    $("ann").innerHTML = S.annonces.concat(D.ANNONCES).map((a) => `<div class="log"><b>${esc(a.titre)}</b><br>${esc(a.texte)}<small>${esc(a.date)} · ${esc(a.canal)} · ${a.lus != null ? "lu par " + a.lus + " membres" : "envoyé à " + a.dest + " membres"}</small></div>`).join("");
+    majCompte();
+  }
+  $("ann-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = destinataires(), canal = $("a-c").selectedOptions[0].textContent;
+    S.annonces.unshift({ date: "aujourd'hui", titre: $("a-t").value, texte: $("a-m").value, canal, dest: n });
+    D.log("Aïda Ndiaye (trésorière)", `Annonce envoyée à ${n} membres : ${$("a-t").value}`);
+    render(); toast(`Démo : annonce prête pour ${n} membres (${canal}). Rien n'a été envoyé.`);
+  });
+
+  // Actions
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-toast]"); if (t) { toast(t.dataset.toast); return; }
+    const v = e.target.closest("[data-val]"), r = e.target.closest("[data-rej]");
+    if (v) {
+      const d = D.DECLARATIONS.concat(S.declMembre).find((x) => x.id === v.dataset.val);
+      S.recus = S.recus || {}; S.recus[d.id] = S.prochainRecu++; S.valides.push(d.id);
+      D.log("Aïda Ndiaye (trésorière)", `Reçu n° ${S.recus[d.id]} validé · ${D.membre(d.n).nom} · ${fmt(d.montant)} · ${MOYENS[d.moyen]}`);
+      render(); toast(`Reçu n° ${S.recus[d.id]} envoyé par SMS à ${D.membre(d.n).nom} (démo).`);
+    } else if (r) {
+      const d = D.DECLARATIONS.concat(S.declMembre).find((x) => x.id === r.dataset.rej);
+      S.rejetes.push(d.id);
+      D.log("Aïda Ndiaye (trésorière)", `Déclaration rejetée · ${D.membre(d.n).nom} · ${fmt(d.montant)} : introuvable sur le compte`);
+      render(); toast(`Démo : ${D.membre(d.n).nom} est prévenu que son paiement n'apparaît pas sur le compte.`);
+    }
+  });
+  $("relance-all").addEventListener("click", () => {
+    const n = D.stats().retards.length;
+    D.log("Aïda Ndiaye (trésorière)", `Relance SMS envoyée à ${n} membres en retard`); render();
+    toast(`Démo : ${n} SMS de relance prêts, chacun avec le montant dû par le membre.`);
+  });
+  $("cash-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = +$("c-m").value, k = +$("c-n").value, no = S.prochainRecu++;
+    S.cash.push({ n, montant: k * c, date: $("c-d").value, no });
+    D.log("Aïda Ndiaye (trésorière)", `Espèces saisies · ${D.membre(n).nom} · ${fmt(k * c)} · reçu n° ${no}`);
+    render();
+    $("recu-prev").innerHTML = `<div class="recu"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(COOP.nomLong)}</b><span class="no">Reçu n° ${String(no).padStart(4, "0")}</span></div>
+      <p style="margin:8px 0">Reçu de <b>${esc(D.membre(n).nom)}</b> (membre n° ${n}) la somme de <b>${fmt(k * c)}</b> en espèces, pour ${k} mensualité${k > 1 ? "s" : ""}.</p>
+      <div class="small muted">Le ${esc($("c-d").value)} · saisi par Aïda Ndiaye, trésorière · envoyé par SMS au membre (démo)</div></div>`;
+    toast(`Reçu n° ${no} émis. Les espèces restent à déposer en banque.`);
+  });
+  $("csv").addEventListener("click", async () => {
+    const s = D.stats();
+    const csv = "numero;nom;quartier;mensualites_payees;verse_fcfa;reste_fcfa\n" + s.rows.map((r) => [r.n, r.nom, r.quartier, r.payes, r.payes * c, COOP.objectifMembre - r.payes * c].join(";")).join("\n");
+    try { await navigator.clipboard.writeText(csv); toast(`CSV copié : ${s.rows.length} lignes, à coller dans Excel.`); }
+    catch (err) { toast("Copie refusée par le navigateur."); }
+  });
+  $("q").addEventListener("input", render);
+  document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b)); filtre = b.dataset.f; render();
+  }));
+  $("reset").addEventListener("click", D.reset);
+  addEventListener("storage", () => { D.sync(); render(); });
+  document.addEventListener("click", D.sync, true);
+  document.addEventListener("submit", D.sync, true);
+
+  // Navigation par onglets (#tableau, #membres…)
+  const views = ["tableau", "membres", "paiements", "rapports", "communication", "parametres"];
+  function route() {
+    const h = location.hash.slice(1), v = views.includes(h) ? h : "tableau";
+    views.forEach((x) => $("v-" + x).classList.toggle("on", x === v));
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", route);
+  render(); route();
+}
+</script>
+</body>
+</html>
