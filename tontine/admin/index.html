@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration — Natt (démo)</title>
+<style>
+  :root{
+    --bg:#F4F1EA; --card:#FFFFFF; --ink:#2A2114; --muted:#6B5F4D;
+    --or:#A8741A; --or-dark:#7E5612; --or-light:#F5EBD3; --vert:#1F7A5A; --vert-light:#E3F1EA;
+    --rouge:#B42318; --rouge-light:#FDECEA; --line:#EBE2CF; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .demo{background:#2A2114;color:#F5EBD3;font-size:.8rem;text-align:center;padding:6px 10px}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.1rem}
+  .logo span{color:var(--or)}
+  .logo small{font-weight:600;color:var(--muted);font-size:.8rem;margin-left:8px}
+  .who{font-size:.88rem;color:var(--muted)}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 48px}
+  h1{font-size:1.35rem;margin:4px 0 2px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+  h2{font-size:1rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h2 small{font-weight:500;color:var(--muted);font-size:.8rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+  @media(min-width:900px){.kpis{grid-template-columns:repeat(5,1fr)}}
+  .kpi .label{font-size:.8rem;color:var(--muted)}
+  .kpi .val{font-size:1.6rem;font-weight:800;margin:2px 0}
+  .kpi .note{font-size:.78rem;color:var(--muted)}
+  .kpi.hl{background:linear-gradient(135deg,#C79531,#8A5E14);color:#FFF8E6;border:0}
+  .kpi.hl .label,.kpi.hl .note{color:#F5EBD3}
+
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:1.35fr 1fr}}
+  .stack{display:grid;gap:16px;align-content:start}
+
+  .group{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .group:first-of-type{margin-top:0}
+  .g-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .g-head b{font-size:.98rem}
+  .g-head span{font-size:.8rem;color:var(--muted)}
+  .meter{height:10px;border-radius:999px;background:var(--or-light);overflow:hidden;margin:8px 0 6px}
+  .meter i{display:block;height:100%;background:var(--vert);border-radius:999px;transition:width .3s}
+  .g-foot{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);gap:8px;flex-wrap:wrap}
+  .dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+  .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--or-light);color:var(--or-dark);border:1.5px dashed #D9C79E}
+  .dot.paid{background:var(--vert);color:#fff;border:1.5px solid var(--vert)}
+  .dot.won{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--or)}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:.76rem;padding:0 8px 6px 0;white-space:nowrap}
+  td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:middle}
+  td.r,th.r{text-align:right}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.wave{background:#E6F4FF;color:#0B5CAD}
+  .tag.om{background:#FFF1E6;color:#B5530B}
+  .tag.ok{background:var(--vert-light);color:#145C43}
+  .tag.wait{background:var(--or-light);color:var(--or-dark)}
+  .tag.late{background:var(--rouge-light);color:var(--rouge)}
+
+  .btn{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82rem;cursor:pointer;background:var(--or);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--or-dark)}
+  .btn.ghost{background:transparent;color:var(--or-dark);border:1.5px solid var(--or)}
+  .btn.ghost:hover{background:var(--or-light)}
+  .btn.green{background:#1DA851}
+  .btn.big{width:100%;padding:12px;font-size:.95rem}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .rate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rate-row input{width:120px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-weight:700}
+  .rate-row input:focus{outline:none;border-color:var(--or)}
+  .calc{margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .calc b{color:var(--ink)}
+
+  .draw-box{background:var(--or-light);border-radius:12px;padding:14px;text-align:center;margin:10px 0}
+  .draw-name{font-size:1.4rem;font-weight:800;min-height:1.6em;margin:4px 0}
+  .draw-box small{color:var(--muted)}
+  .eligible{font-size:.82rem;color:var(--muted);margin:0 0 6px}
+
+  .progress-sm{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:10px}
+  .progress-sm .meter{flex:1;margin:0}
+
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#2A2114;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:20}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="demo">Démo : toutes les données de cette page sont fictives.</div>
+<header>
+  <div class="bar">
+    <div class="logo">Natt<span>.</span><small>Administration</small></div>
+    <div class="who">Connectée : l'organisatrice · jeudi 10 décembre 2026</div>
+  </div>
+</header>
+
+<main>
+  <h1>Tableau de bord · décembre 2026</h1>
+  <p class="sub">6 groupes · échéance du mois : 30 décembre · versements des pots : 31 décembre</p>
+
+  <section class="kpis" aria-label="Indicateurs du mois">
+    <div class="card kpi"><div class="label">Membres actifs</div><div class="val">60</div><div class="note">6 groupes en cours</div></div>
+    <div class="card kpi"><div class="label">Cotisations reçues (déc.)</div><div class="val">45 / 60</div><div class="note">15 en attente avant le 30</div></div>
+    <div class="card kpi hl"><div class="label">Encaissé ce mois</div><div class="val">6 900 000 F</div><div class="note">sur 9 000 000 F attendus</div></div>
+    <div class="card kpi"><div class="label">Pots à verser le 31</div><div class="val">6</div><div class="note">9 000 000 F au total</div></div>
+    <div class="card kpi"><div class="label">Retards &gt; 30 jours</div><div class="val" style="color:var(--vert)">0</div><div class="note">aucune mise en demeure</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="card" aria-labelledby="t-groups">
+        <h2 id="t-groups">Groupes en cours <small>vert = a cotisé · entouré = a déjà reçu son pot</small></h2>
+        <div id="groups"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-pay">
+        <h2 id="t-pay">Derniers paiements</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Membre</th><th>Groupe</th><th class="r">Montant</th><th>Moyen</th></tr></thead>
+            <tbody id="pay"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="t-late">
+        <h2 id="t-late">À relancer avant le 30 décembre <small id="late-n"></small></h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Membre</th><th>Groupe</th><th class="r">Montant</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="late"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="t-next">
+        <h2 id="t-next">Pots à verser le 31 décembre <small>ordre des tours fixé au départ</small></h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Groupe</th><th>Bénéficiaire</th><th class="r">Pot</th><th></th></tr></thead>
+            <tbody id="next"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="t-new">
+        <h2 id="t-new">Nouveaux groupes à former</h2>
+        <div class="progress-sm"><span>Groupe 7 · 200 000 F</span><div class="meter"><i style="width:60%"></i></div><span><b style="color:var(--ink)">6 / 10</b></span></div>
+        <div class="progress-sm"><span>Groupe 8 · 50 000 F</span><div class="meter"><i style="width:30%"></i></div><span><b style="color:var(--ink)">3 / 10</b></span></div>
+        <button class="btn ghost" data-toast="Lien d'inscription au groupe 7 copié : à partager sur WhatsApp">Partager le lien d'inscription</button>
+      </section>
+
+      <section class="card" aria-labelledby="t-msg">
+        <h2 id="t-msg">Message à tous les membres</h2>
+        <button class="btn green big" data-toast="Rappel préparé pour les 60 membres : échéance du 30 décembre">Rappeler l'échéance du 30 décembre</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " F";
+  const toastEl = document.getElementById("toast");
+  let tTimer;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove("show"), 2600); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-toast]"); if (b) toast(b.dataset.toast); });
+
+  // Données fictives : 6 groupes de 10, tours dans l'ordre 1 → 10, "mois" = tour de décembre.
+  const NAMES = ["Fatou Sow","Mariama Ba","Khady Fall","Aminata Diallo","Ndeye Gueye","Coumba Sarr","Awa Ndiaye","Rokhaya Diop","Astou Mbaye","Seynabou Ndour","Adja Sy","Marème Diouf","Mame Diarra Cissé","Nafi Seck","Penda Kâ","Sokhna Lo","Bineta Faye","Dieynaba Touré","Maïmouna Camara","Rama Wade"];
+  const G = [
+    {n:1, amt:200000, mois:5, paid:[1,2,3,4,5,6,7,9]},
+    {n:2, amt:200000, mois:3, paid:[1,2,3,5,6,8,10]},
+    {n:3, amt:200000, mois:8, paid:[1,2,3,4,5,6,7,8,9,10]},
+    {n:4, amt:200000, mois:1, paid:[2,3,4,6,7,9]},
+    {n:5, amt:50000,  mois:6, paid:[1,2,3,4,5,6,7,8,10]},
+    {n:6, amt:50000,  mois:2, paid:[1,3,5,6,9]},
+  ];
+  const who = (g, k) => NAMES[((g.n - 1) * 3 + k - 1) % NAMES.length];
+
+  document.getElementById("groups").innerHTML = G.map((g) => {
+    const pct = g.paid.length * 10;
+    const dots = Array.from({length:10}, (_, i) => i + 1).map((k) =>
+      `<div class="dot${g.paid.includes(k) ? " paid" : ""}${k < g.mois ? " won" : ""}" title="n° ${k} · ${who(g, k)}">${k}</div>`).join("");
+    return `<div class="group">
+      <div class="g-head"><b>Groupe ${g.n} · ${fmt(g.amt)} / mois</b><span>tour ${g.mois} / 10 · pot de ${fmt(g.amt * 10)}</span></div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+      <div class="g-foot"><span><b style="color:var(--ink)">${g.paid.length} / 10</b> cotisations · ${fmt(g.paid.length * g.amt)} sur ${fmt(g.amt * 10)}</span><span>${g.paid.length === 10 ? "✔ complet" : "manque " + fmt((10 - g.paid.length) * g.amt)}</span></div>
+      <div class="dots">${dots}</div></div>`;
+  }).join("");
+
+  const PAY = [["10 déc.",5,3,"om"],["9 déc.",1,9,"wave"],["9 déc.",3,7,"wave"],["8 déc.",1,7,"wave"],["7 déc.",2,5,"cash"],["7 déc.",6,5,"om"]];
+  const TAG = {om:'<span class="tag om">Orange Money</span>', wave:'<span class="tag wave">Wave</span>', cash:'<span class="tag ok">Espèces</span>'};
+  document.getElementById("pay").innerHTML = PAY.map(([d, gn, k, m]) => { const g = G[gn - 1];
+    return `<tr><td>${d}</td><td>${who(g, k)}</td><td>G${gn} · n° ${k}</td><td class="r">${fmt(g.amt)}</td><td>${TAG[m]}</td></tr>`; }).join("");
+  const late = [];
+  G.forEach((g) => { for (let k = 1; k <= 10; k++) if (!g.paid.includes(k)) late.push([who(g, k), `G${g.n} · n° ${k}`, g.amt]); });
+  document.getElementById("late-n").textContent = late.length + " membres";
+  document.getElementById("late").innerHTML = late.map(([n, grp, amt]) =>
+    `<tr><td>${n}</td><td>${grp}</td><td class="r">${fmt(amt)}</td><td><span class="tag wait">J-20</span></td>
+     <td class="r"><button class="btn ghost" data-toast="Rappel WhatsApp préparé pour ${n} : ${fmt(amt)} avant le 30 décembre">Relancer</button></td></tr>`).join("");
+
+  document.getElementById("next").innerHTML = G.map((g) =>
+    `<tr><td>G${g.n}</td><td>n° ${g.mois} · ${who(g, g.mois)}</td><td class="r">${fmt(g.amt * 10)}</td>
+     <td class="r"><button class="btn ghost" data-toast="Pot du groupe ${g.n} (${fmt(g.amt * 10)}) marqué comme versé à ${who(g, g.mois)}. Reçu envoyé sur WhatsApp.">Marquer versé</button></td></tr>`).join("");
+</script>
+</body>
+</html>
